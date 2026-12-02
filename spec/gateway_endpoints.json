@@ -5,6 +5,8 @@
   "mcp_url": "https://raf.fastmesh.dev/mcp",
   "llms_txt_url": "https://raf.fastmesh.dev/llms.txt",
   "crucible_url": "https://raf.fastmesh.dev/crucible",
-  "handoff_synced": false,
-  "handoff_source": "default_fallback_overridable_via_QUARK_GATEWAY_URL"
+  "well_known_mcp_url": "https://raf.fastmesh.dev/.well-known/mcp.json",
+  "agent_card_url": "https://raf.fastmesh.dev/.well-known/agent-card.json",
+  "handoff_synced": true,
+  "handoff_source": "raf36-public-handoff/2.0"
 }
