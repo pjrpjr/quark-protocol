@@ -1,0 +1,90 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-07A",
+  "name": "Fidelity $1k T-Bill Micro-Treasury Sweep & Same-Controller AFR Inter-Entity Allocation",
+  "generation": "Gen 1",
+  "v2_op": "V2-OP-07",
+  "mq_anchors": [
+    "MQ-05",
+    "MQ-07"
+  ],
+  "reference_build_cost_usd": 2000,
+  "maturity_tier": "Wave 1 / L2-TRACK1",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "primary_treasury_broker": "Fidelity Business Brokerage",
+    "fidelity_commission_and_monthly_usd": 0,
+    "fidelity_min_tbill_usd": 1000,
+    "tbill_ladder_tenor_weeks": 4,
+    "backup_treasury_portal": "TreasuryDirect",
+    "treasurydirect_min_usd": 100,
+    "treasurydirect_transfer_lock_days": 45,
+    "inter_entity_solvency_statute": "6 Del. C. \u00a7 18-607",
+    "inter_entity_interest_floor": "IRS AFR monthly rate",
+    "interest_attributed_to_origin_entity": true
+  },
+  "official_portals": [
+    {
+      "name": "Fidelity Business Brokerage",
+      "url": "https://www.fidelity.com/",
+      "role": "Zero-Minimum 4-Week T-Bill Cash Sweep ($1,000 min)",
+      "fee_schedule": "$0 commission / $0 monthly"
+    },
+    {
+      "name": "TreasuryDirect",
+      "url": "https://www.treasurydirect.gov/",
+      "role": "Direct Sovereign T-Bill Purchase ($100 min, 45d lock)",
+      "fee_schedule": "$0"
+    },
+    {
+      "name": "IRS AFR Index",
+      "url": "https://www.irs.gov/applicable-federal-rates",
+      "role": "Inter-Cell Promissory Note Minimum Rate",
+      "fee_schedule": "$0"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "fidelity_account_opening": {
+      "min_days": 3,
+      "max_days": 10,
+      "description": "Corporate brokerage KYB and funding"
+    },
+    "treasurydirect_transfer_lock": {
+      "min_days": 45,
+      "max_days": 45,
+      "description": "TreasuryDirect initial transfer hold window"
+    }
+  },
+  "hard_interlocks": [
+    "Use Fidelity Business Brokerage ($1,000 T-Bill minimum) in Wave 0/1; never rely on $250k-minimum high-balance treasury gates during $50k-$200k bootstrap.",
+    "Cross-entity surplus allocation is restricted strictly to common-control entities passing \u00a7 18-607 solvency + IRS AFR notes + 1042-S checks.",
+    "Treasury yield belongs strictly to the originating cell/depositor, never pooled across unrelated parties."
+  ],
+  "non_insurable_disclosures": [
+    "TreasuryDirect 45-day lock creates non-insurable liquidity lockup if emergency funds are placed there instead of Fidelity.",
+    "Below-AFR or undocumented affiliate transfers trigger non-insurable IRS \u00a7 482 / \u00a7 7872 recharacterization penalties."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-12",
+      "RAF-CORE-35"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 1",
+    "spec_version": "QXP/1.0",
+    "super_route": "treasury-anything"
+  }
+}

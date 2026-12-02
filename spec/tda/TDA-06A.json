@@ -1,0 +1,94 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-06A",
+  "name": "Base USDC x402 Policy Wallet & YubiKey FIDO2 Exception Dual-Sign Gate",
+  "generation": "Gen 0",
+  "v2_op": "V2-OP-06",
+  "mq_anchors": [
+    "MQ-05",
+    "MQ-06"
+  ],
+  "reference_build_cost_usd": 2400,
+  "maturity_tier": "Wave 0 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "settlement_rail": "Base USDC + HTTP x402 / ACH / FedNow",
+    "hardware_key_standard": "YubiKey 5C FIPS (FIDO2)",
+    "yubikey_unit_cost_usd_range": [
+      88,
+      105
+    ],
+    "base_usdc_tx_fee_usd_max": 0.01,
+    "ach_fednow_fee_usd_range": [
+      0.0,
+      0.5
+    ],
+    "direct_non_escrow_payout_cap_usd": 5000,
+    "escrow_milestone_split_cap_usd": 50000,
+    "single_tx_median_multiplier_cap": 3.0,
+    "median_window_days": 90,
+    "exception_triggers_requiring_hardware_key": [
+      "non_whitelisted_payee",
+      "bank_account_change",
+      "amount_above_direct_cap_or_3x_median"
+    ],
+    "timeout_recovery_rule": "check_external_readonly_ledger_first_then_idempotent_replay"
+  },
+  "official_portals": [
+    {
+      "name": "Yubico FIDO2 Hardware Keys",
+      "url": "https://www.yubico.com/",
+      "role": "Out-of-Band Physical Signing Keys (3-of-5 / Exception Dual-Sign)",
+      "fee_schedule": "$88-$105 per key"
+    },
+    {
+      "name": "Stripe Connect",
+      "url": "https://stripe.com/connect",
+      "role": "Licensed Source-Split Marketplace Payouts",
+      "fee_schedule": "~0.25%-1.0%"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "hardware_key_shipping": {
+      "min_days": 2,
+      "max_days": 5,
+      "description": "Physical YubiKey 5C FIPS delivery"
+    },
+    "stripe_connect_kyb": {
+      "min_days": 2,
+      "max_days": 7,
+      "description": "Source-split payout onboarding"
+    }
+  },
+  "hard_interlocks": [
+    "Direct payouts > $5,000, escrow releases > $50,000, payee changes, or >3x 90d median require physical YubiKey dual-sign.",
+    "On network timeout or pending status, query external read-only bank/gateway ledger before reusing original idempotency key; never issue blind duplicate orders.",
+    "Never persist raw PAN or CVV numbers anywhere in payloads or logs."
+  ],
+  "non_insurable_disclosures": [
+    "Unauthorized disbursement or duplicate payment caused by skipping external-ledger reconciliation prior to replay is non-insurable.",
+    "Loss of physical quorum keys outside 3-of-5 recovery can freeze exception signing."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-02"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 0 (Phase 0B)",
+    "spec_version": "QXP/1.0",
+    "super_route": "split-anything"
+  }
+}

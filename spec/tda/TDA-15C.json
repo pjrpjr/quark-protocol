@@ -1,0 +1,91 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-15C",
+  "name": "Bad-Neighbor 60s Surgical Amputation Breaker & Zero Mutual-Indemnity Reserve Adapter",
+  "generation": "Gen 1",
+  "v2_op": "V2-OP-15",
+  "mq_anchors": [
+    "MQ-06",
+    "MQ-08"
+  ],
+  "reference_build_cost_usd": 1900,
+  "maturity_tier": "Wave 1 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "amputation_cutoff_seconds": 60,
+    "relay_max_isolated_checking_subaccounts": 20,
+    "relay_subaccount_monthly_usd": 0,
+    "safety_plc_monitor_module_usd_range": [
+      400,
+      1200
+    ],
+    "cross_merchant_mutual_pool_abolished": true,
+    "reserve_coverage_floor_pct": 110,
+    "clawback_lock_months_range": [
+      6,
+      60
+    ],
+    "tli_tax_clawback_lock_months": [
+      18,
+      60
+    ],
+    "safety_bypass_permission_for_ai": 0
+  },
+  "official_portals": [
+    {
+      "name": "Relay Financial Sub-Ledgers",
+      "url": "https://relayfi.com/",
+      "role": "Up to 20 Segregated Entity Reserve Sub-Accounts",
+      "fee_schedule": "$0/mo"
+    },
+    {
+      "name": "Pilz / Sick Safety Relays",
+      "url": "https://www.pilz.com/",
+      "role": "PLe / SIL3 Hardware Safety Interlock Monitoring",
+      "fee_schedule": "$400-$1,200/unit"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "reserve_subaccount_open": {
+      "min_days": 0,
+      "max_days": 1,
+      "description": "Segregated reserve sub-ledger provisioning"
+    },
+    "tax_env_clawback_lock": {
+      "min_days": 180,
+      "max_days": 1825,
+      "description": "180d to 60-month (5-year) statutory tax and environmental clawback lock"
+    }
+  },
+  "hard_interlocks": [
+    "Amputate misbehaving cell routing, payouts, and credit access within 60 seconds; compensate victims solely from that cell's segregated reserve.",
+    "Cross-merchant mutual-indemnity pooling ('A pays for B') is permanently abolished (unlicensed insurance prohibition).",
+    "AI scheduling has 0 write/bypass permission over PLe/SIL3 hardware safety PLC relays."
+  ],
+  "non_insurable_disclosures": [
+    "Operating an unlicensed cross-merchant indemnity pool creates 100% non-insurable regulatory liability.",
+    "Distributing locked 18-60 month tax/environmental reserves before statutory expiration exposes principals to clawback insolvency."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-11"
+    ],
+    "v2_op_ring": "Ring 4: MGA, Escrow & Enforcement",
+    "wave_gate": "Wave 1",
+    "spec_version": "QXP/1.0",
+    "super_route": "quarantine-anything"
+  }
+}

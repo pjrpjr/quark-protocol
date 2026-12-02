@@ -1,0 +1,104 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-09B",
+  "name": "Read-Only Hardware-Signed Lab Instrument Raw Streams (.nda/.mpt/.h5) & Z' >= 0.5 QC Gate",
+  "generation": "Gen 1",
+  "v2_op": "V2-OP-09",
+  "mq_anchors": [
+    "MQ-09"
+  ],
+  "reference_build_cost_usd": 2500,
+  "maturity_tier": "Wave 1-2 / L3-LIVE + L1-HW",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "signing_hardware": [
+      "Microchip ATECC608B",
+      "Infineon TPM 2.0"
+    ],
+    "capture_box_cost_usd_range": [
+      85,
+      350
+    ],
+    "stream_signing_latency_ms_max": 100,
+    "rejection_latency_seconds": 0.1,
+    "supported_raw_formats": [
+      ".nda",
+      ".mpt",
+      ".mpr",
+      ".h5",
+      "HPLC",
+      "ICP-MS",
+      "XRD",
+      "LXI/SCPI"
+    ],
+    "positive_control_z_prime_min": 0.5,
+    "physical_tx_writeback_pins": 0,
+    "opto_isolation_required": true,
+    "xrf_libs_rental_monthly_usd_range": [
+      2500,
+      4000
+    ],
+    "tld_badge_annual_usd_range": [
+      100,
+      250
+    ],
+    "beryllium_rejection_threshold_pct": 0.1
+  },
+  "official_portals": [
+    {
+      "name": "NIST Standard Reference Materials",
+      "url": "https://www.nist.gov/srm",
+      "role": "Calibrated Reference Standards for Z' and XRF/LIBS QA",
+      "fee_schedule": "$300-$1,800 per unit"
+    },
+    {
+      "name": "ANAB ISO/IEC 17025 Directory",
+      "url": "https://anab.ansi.org/",
+      "role": "Accredited Laboratory Verification",
+      "fee_schedule": "$150-$650/sample"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "hardware_capture_delivery": {
+      "min_days": 3,
+      "max_days": 10,
+      "description": "ATECC608B/TPM read-only tap hardware shipping"
+    },
+    "state_radiation_registration": {
+      "min_days": 7,
+      "max_days": 30,
+      "description": "Handheld XRF/Class-1 LIBS state radiation registration"
+    }
+  },
+  "hard_interlocks": [
+    "Physical TX writeback pins severed via optocoupler; acquisition boxes possess 0% control capability over lab PLC/instruments.",
+    "Reject and seal within 0.1s on positive control Z' < 0.5, NIST SRM out-of-bounds, broken hardware signature, or Be > 0.1%.",
+    "Wave 1 forbids front-loading free hardware taps onto third-party lines (audit historical .nda/.mpt files via ISO 17025 bypass only)."
+  ],
+  "non_insurable_disclosures": [
+    "Low-information waste plates passing Z' >= 0.5 and LIBS +/-10%-18% error-band dust fraud leave 0.8%-2.4% irreducible thermodynamic/information loss.",
+    "Unshielded XRF/LIBS or bypassed safety interlocks trigger non-insurable OSHA/radiation liability."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-17"
+    ],
+    "v2_op_ring": "Ring 3: Hardware Truth & Anti-Counterfeit",
+    "wave_gate": "Wave 1-2",
+    "spec_version": "QXP/1.0",
+    "super_route": "oracle-hw-anything"
+  }
+}

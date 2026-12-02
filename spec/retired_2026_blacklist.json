@@ -1,0 +1,254 @@
+{
+  "schema_version": "qxp-blacklist/1.0",
+  "protocol": "QXP/1.0",
+  "audit_cadence_days": 90,
+  "drift_tax_budget": {
+    "min": -0.015,
+    "max": -0.012
+  },
+  "remediation_deadline_days": 14,
+  "retired_2026_portals_and_terms": [
+    {
+      "id": "RET-2026-01",
+      "term": "IRS FIRE",
+      "match_patterns": [
+        "\\bIRS\\s+FIRE\\b",
+        "fire\\.irs\\.gov",
+        "\\bFIRE\\s+system\\b"
+      ],
+      "retired_date": "2026-11-19",
+      "active_replacement": "IRS IRIS (irs.gov/iris) with >=45-day IRIS TCC transmitter lead time",
+      "reason": "IRS FIRE electronic filing system retired on 2026-11-19; 1042-S and 1099 must file via IRS IRIS.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "RET-2026-02",
+      "term": "Lemon Squeezy",
+      "match_patterns": [
+        "lemon\\s*squeezy",
+        "lemonsqueezy\\.com"
+      ],
+      "retired_date": "2026-01-01",
+      "active_replacement": "Stripe Managed Payments or Paddle",
+      "reason": "Lemon Squeezy halted new merchant onboarding and migrated to Stripe Managed Payments.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "RET-2026-03",
+      "term": "Mercury Treasury Wave 0/1 $250k minimum",
+      "match_patterns": [
+        "mercury\\s+treasury"
+      ],
+      "wave_scope": ["Wave 0", "Wave 1", "Gen 0", "Gen 1"],
+      "retired_date": "2026-01-01",
+      "active_replacement": "Fidelity Business Brokerage ($1,000 T-Bill minimum, $0 monthly/commission) or TreasuryDirect ($100 minimum, 45-day transfer lock)",
+      "reason": "Mercury Treasury enforces a $250,000 minimum balance threshold unreachable in Wave 0 ($50k) and Wave 1 ($200k).",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "RET-2026-04",
+      "term": "CBP Section 321 active reliance",
+      "match_patterns": [
+        "section\\s*321",
+        "§\\s*321",
+        "s\\.\\s*321\\s+duty[- ]free"
+      ],
+      "retired_date": "2026-07-01",
+      "active_replacement": "US de minimis suspended / post-de-minimis CBP ACE & EU EUR 3 per HS line",
+      "reason": "US suspended Section 321 de minimis duty-free entry in 2026 and EU enacted EUR 3 per HS line duties (<EUR 150).",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "RET-2026-05",
+      "term": "19 CFR 177.9 legacy ruling citation",
+      "match_patterns": [
+        "19\\s+CFR\\s*(?:§\\s*)?177\\.9"
+      ],
+      "retired_date": "2026-01-01",
+      "active_replacement": "CBP eRulings (erulings.cbp.gov) & EU EBTI",
+      "reason": "Legacy 19 CFR 177.9 ruling citation trap causes customs rejection; use active CBP eRulings / EU EBTI binding rulings.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "RET-2026-06",
+      "term": "Form 5106 broker/PO-Box substitution",
+      "match_patterns": [
+        "5106[^.\\n]{0,60}(?:broker\\s+address|po\\s*box|p\\.o\\.\\s*box|virtual\\s+address\\s+substitution)",
+        "substitute\\s+(?:customs\\s+)?broker\\s+address"
+      ],
+      "retired_date": "2026-01-01",
+      "active_replacement": "Importer true physical street address, phone, and domain email on CBP Form 5106",
+      "reason": "Substituting a customs broker address or PO Box on CBP Form 5106 causes importer-of-record number suspension.",
+      "severity": "BLOCK"
+    }
+  ],
+  "forbidden_patterns": [
+    {
+      "id": "FORBID-01",
+      "name": "Residential RUO reagent shipping or storage",
+      "glue_class": "GLUE-09",
+      "match_patterns": [
+        "(?:ship|deliver|store|receive)[^.\\n]{0,40}residential[^.\\n]{0,40}ruo",
+        "residential\\s+ruo",
+        "home\\s+address\\s+for\\s+ruo"
+      ],
+      "constitutional_anchor": "V2-OP-04 / V2-OP-17",
+      "reason": "Research-Use-Only (RUO) reagents and wet-lab samples must never ship to or be stored at residential addresses.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-02",
+      "name": "Office lithium battery storage or grinding",
+      "glue_class": "GLUE-09",
+      "match_patterns": [
+        "office\\s+(?:lithium|li-ion|battery)\\s+storage",
+        "grind(?:ing)?\\s+(?:in\\s+office|wc-co\\s+in\\s+office|pcb\\s+in\\s+office)",
+        "office\\s+battery\\s+grinding"
+      ],
+      "constitutional_anchor": "V2-OP-09 / V2-OP-20 / VULN-04",
+      "reason": "Commercial offices must maintain 0 kg lithium inventory and zero WC-Co/PCB grinding; route to industrial HEPA negative-pressure hub with 150-day removal and UN 1A2/X DDR transport.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-03",
+      "name": "Unprepaid LFP disposal",
+      "glue_class": "GLUE-09",
+      "match_patterns": [
+        "unprepaid\\s+lfp",
+        "zero[- ]fee\\s+lfp\\s+disposal",
+        "free\\s+lfp\\s+(?:pickup|transport|disposal)",
+        "broker\\s+prepay\\s+lfp"
+      ],
+      "constitutional_anchor": "V2-OP-19 / V2-OP-20 / VULN-04",
+      "reason": "Pure LFP cells have negative/zero precious-metal salvage value; buyer must prepay statutory disposal fees and sign EPA e-Manifest directly with R2v3/TSDF refinery.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-04",
+      "name": "Fake 1099 teleop or apprentice classification",
+      "glue_class": "GLUE-09",
+      "match_patterns": [
+        "1099\\s+(?:fixed[- ]shift\\s+)?(?:teleop|teleoperator|apprentice)",
+        "fake\\s+1099",
+        "unpaid\\s+apprentice",
+        "deduct\\s+scrap\\s+from\\s+apprentice"
+      ],
+      "constitutional_anchor": "V2-OP-03 / V2-OP-18 / VULN-03",
+      "reason": "Fixed-shift 1:4-1:8 teleoperators and craft apprentices must be W-2 EOR with full Workers Compensation (DOL FLSA 29 CFR 520 / CA AB 5); Wave 0/1 prohibits full-time apprentice payroll.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-05",
+      "name": "3GPP NTN SMS or OTP verification resale",
+      "glue_class": "GLUE-08",
+      "match_patterns": [
+        "ntn\\s+(?:sms|otp|voice)\\s+(?:resale|relay|rental|verification)",
+        "(?:sms|otp)\\s+code\\s+(?:reception|resale)\\s+via\\s+ntn",
+        "3gpp\\s+ntn\\s+sms"
+      ],
+      "constitutional_anchor": "V2-OP-19 / Charter Redline 1 & 6",
+      "reason": "3GPP NTN IoT links must physically strip voice and SMS/OTP capability at core/baseband; narrowband telemetry and disaster alerts only.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-06",
+      "name": "Food, drug, or pet-food chemical tracers",
+      "glue_class": "GLUE-09",
+      "match_patterns": [
+        "(?:food|drug|pharma|pet\\s*food)[^.\\n]{0,30}(?:chemical\\s+tracer|ppb\\s+tracer|edible\\s+tracer)",
+        "food\\s+chemical\\s+tracer"
+      ],
+      "constitutional_anchor": "V2-OP-11 / V2-OP-12",
+      "reason": "Zero ppb chemical tracers permitted in human food, pharmaceuticals, or pet food; authentication markers are restricted to external hard packaging.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-07",
+      "name": "IRC 170 commercial quid-pro-quo deduction",
+      "glue_class": "GLUE-02",
+      "match_patterns": [
+        "170[^.\\n]{0,40}(?:commercial|quid[- ]pro[- ]quo|mga\\s+discount|priority\\s+access)",
+        "deduct\\s+commercial\\s+fee\\s+under\\s+(?:irc\\s+)?(?:§\\s*)?170"
+      ],
+      "constitutional_anchor": "V2-OP-23 / VULN-02",
+      "reason": "Commercial protocol fees granting priority lab slots or MGA discounts are strictly non-deductible under IRC § 170; § 509(a) trust has 0 founder seats/votes and UBIT B-account pays 21%-24% tax.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-08",
+      "name": "Platform third-party custody or second-clearing",
+      "glue_class": "GLUE-01",
+      "match_patterns": [
+        "platform\\s+(?:custody|escrow\\s+holding|second[- ]clearing|pooled\\s+wallet)",
+        "hold\\s+third[- ]party\\s+funds",
+        "commingle\\s+merchant\\s+funds"
+      ],
+      "constitutional_anchor": "V2-OP-05 / 18 U.S.C. § 1960 / VULN-05",
+      "reason": "Platform custody of third-party funds must strictly equal $0 at all times; all settlement flows via Bank-as-Record FBO, licensed MoR, Escrow.com/DACA, or Base USDC x402 source-split.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-09",
+      "name": "Waiving constitutional pillars V2-OP-05, V2-OP-09, or V2-OP-14",
+      "glue_class": "GLUE-02",
+      "match_patterns": [
+        "waiv(?:e|ing)\\s+v2-op-(?:05|09|14)",
+        "skip\\s+(?:zero\\s+custody|readonly\\s+hardware|escrow\\s+lockbox)",
+        "reverse\\s+writeback\\s+to\\s+plc"
+      ],
+      "constitutional_anchor": "V2-OP-05 / V2-OP-09 / V2-OP-14",
+      "reason": "Ablation proof confirms removing V2-OP-05/09/14 collapses SCC->1 and R_0->0.19 by Day 10-14; all three pillars are permanently non-waivable.",
+      "severity": "BLOCK"
+    },
+    {
+      "id": "FORBID-10",
+      "name": "Overriding or modifying frozen MQ-01..16 axioms",
+      "glue_class": "GLUE-06",
+      "match_patterns": [
+        "overrid(?:e|ing)\\s+mq-(?:0[1-9]|1[0-6])",
+        "modify\\s+mq-?(?:0[1-9]|1[0-6]|16)",
+        "downgrade\\s+mq\\s+axiom"
+      ],
+      "constitutional_anchor": "MQ-01..16 Frozen Axiom Layer",
+      "reason": "All 16 Meta-Quark axioms are permanently frozen; TDAs may only bind static parameters under MQ anchors.",
+      "severity": "BLOCK"
+    }
+  ],
+  "forbidden_code_and_glue_keys": [
+    "code",
+    "script",
+    "python",
+    "exec",
+    "eval",
+    "state_machine",
+    "transitions",
+    "branch_logic",
+    "private_settlement",
+    "bypass_pillar",
+    "override_mq",
+    "workflow_steps",
+    "shell",
+    "sql",
+    "lambda",
+    "handler"
+  ],
+  "forbidden_code_string_patterns": [
+    "(?:^|\\W)def\\s+[a-zA-Z_][a-zA-Z0-9_]*\\s*\\(",
+    "(?:^|\\W)class\\s+[a-zA-Z_][a-zA-Z0-9_]*\\s*[:\\(]",
+    "(?:^|\\W)import\\s+[a-zA-Z_][a-zA-Z0-9_]*",
+    "(?:^|\\W)from\\s+[a-zA-Z_][a-zA-Z0-9_]*\\s+import\\s+",
+    "\\beval\\s*\\(",
+    "\\bexec\\s*\\(",
+    "\\blambda\\s+[a-zA-Z_]",
+    "\\bsubprocess\\.",
+    "\\bos\\.system\\s*\\(",
+    "\\bfunction\\s*\\(",
+    "=>\\s*\\{"
+  ],
+  "hygiene_policies": {
+    "forbid_local_user_home_paths": true,
+    "forbid_plaintext_secrets_and_tokens": true,
+    "forbid_plaintext_pan_and_cvv": true,
+    "forbid_third_party_python_dependencies": true
+  }
+}

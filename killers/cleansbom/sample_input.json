@@ -1,0 +1,25 @@
+{
+  "distribution_context": "saas_network",
+  "sbom": {
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "version": 1,
+    "components": [
+      {
+        "name": "httpx-lite",
+        "version": "1.2.0",
+        "licenses": [{"license": {"id": "MIT"}}]
+      },
+      {
+        "name": "fast-dual-core",
+        "version": "2.4.1",
+        "licenses": [{"expression": "GPL-3.0-only OR Apache-2.0"}]
+      },
+      {
+        "name": "legacy-kv-engine",
+        "version": "0.9.4",
+        "licenses": [{"license": {"id": "AGPL-3.0-only"}}]
+      }
+    ]
+  }
+}

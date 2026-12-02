@@ -1,0 +1,86 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-06C",
+  "name": "M-RCP-07 20% Maintainer Source-Split Royalty Waterfall & EU DACS / IRS IRIS 1042-S Adapter",
+  "generation": "Gen 1",
+  "v2_op": "V2-OP-06",
+  "mq_anchors": [
+    "MQ-05",
+    "MQ-07"
+  ],
+  "reference_build_cost_usd": 1700,
+  "maturity_tier": "Wave 1 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "maintainer_royalty_share_pct": 20,
+    "platform_custody_usd": 0,
+    "active_maintenance_obligation_required": true,
+    "howey_passive_security_excluded": true,
+    "eu_resale_right_directive": "2001/84/EC (DACS/ADAGP)",
+    "tax_reporting_portal": "IRS IRIS",
+    "iris_tcc_required_lead_days": 45,
+    "iris_tcc_day14_red_alert": true,
+    "missing_w8bene_statutory_withholding_pct": 30,
+    "secondary_royalty_clock_days_range": [
+      90,
+      360
+    ]
+  },
+  "official_portals": [
+    {
+      "name": "IRS IRIS Electronic Filing",
+      "url": "https://www.irs.gov/iris",
+      "role": "Mandatory 1042-S / 1099 Information Return Portal",
+      "fee_schedule": "$0 (requires IRIS TCC 45 days ahead)"
+    },
+    {
+      "name": "DACS / ADAGP Resale Rights",
+      "url": "https://www.dacs.org.uk/",
+      "role": "EU/UK Secondary Craft & Artwork Resale Royalty API",
+      "fee_schedule": "Statutory tier schedule"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "irs_iris_tcc_approval": {
+      "min_days": 45,
+      "max_days": 45,
+      "description": "Mandatory IRS IRIS Transmitter Control Code approval window"
+    },
+    "dacs_secondary_turnover": {
+      "min_days": 90,
+      "max_days": 360,
+      "description": "Secondary collectible/craft resale settlement clock"
+    }
+  },
+  "hard_interlocks": [
+    "All 1042-S / 1099 filings route strictly via IRS IRIS with IRIS TCC applied >=45 days ahead (Day-14 red alert if unfiled).",
+    "Automatically withhold 30% statutory tax on cross-border royalty payouts lacking a valid W-8BEN-E.",
+    "Royalty payouts require active TDA/protocol maintenance stewardship and execute via $0-custody source splits."
+  ],
+  "non_insurable_disclosures": [
+    "Failure to withhold 30% on undocumented foreign payments or late 1042-S filing triggers non-insurable IRS penalties.",
+    "Improperly structuring passive investment shares instead of active maintenance royalties creates non-insurable securities exposure."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-16"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 1",
+    "spec_version": "QXP/1.0",
+    "super_route": "split-anything"
+  }
+}

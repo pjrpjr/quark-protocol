@@ -1,0 +1,115 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-02A",
+  "name": "2026 Post-De-Minimis CBP ACE / EU EUR 3 per HS Line & eRulings Hot-Patch Adapter",
+  "generation": "Gen 1",
+  "v2_op": "V2-OP-02",
+  "mq_anchors": [
+    "MQ-02",
+    "MQ-04"
+  ],
+  "reference_build_cost_usd": 2600,
+  "maturity_tier": "Wave 0-1 / L3-LIVE + L2-TRACK1",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "customs_regime_2026": "US de minimis suspended / post-de-minimis CBP ACE & EU EUR 3 per HS line",
+    "eu_low_value_threshold_eur": 150,
+    "eu_per_hs_line_duty_eur": 3.0,
+    "us_mpf_ad_valorem_pct": 0.3464,
+    "us_mpf_formal_min_usd": 32.71,
+    "us_mpf_formal_max_usd": 634.62,
+    "us_mpf_informal_ref_usd": 2.62,
+    "us_hmf_ocean_pct": 0.125,
+    "gazette_hotpatch_sla_minutes": 15,
+    "customs_broker_poa_fee_usd_range": [
+      150,
+      450
+    ],
+    "binding_ruling_counsel_usd_range": [
+      800,
+      2500
+    ],
+    "form_5106_rule": "importer_true_physical_street_address_only",
+    "active_ruling_portals": [
+      "CBP ACE",
+      "CBP eRulings",
+      "EU EBTI"
+    ],
+    "ai_autonomous_hs_override_allowed": false
+  },
+  "official_portals": [
+    {
+      "name": "CBP ACE Portal & Form 5106",
+      "url": "https://www.cbp.gov/",
+      "role": "US Importer Recordation & Formal/Informal Entry",
+      "fee_schedule": "$0 govt fee ($150-$450 broker POA)"
+    },
+    {
+      "name": "CBP eRulings",
+      "url": "https://erulings.cbp.gov/",
+      "role": "Binding Tariff Classification & Substantial Transformation Rulings",
+      "fee_schedule": "$0 govt fee"
+    },
+    {
+      "name": "Federal Register",
+      "url": "https://www.federalregister.gov/",
+      "role": "US Tariff/Sanction Gazette Feed",
+      "fee_schedule": "$0"
+    },
+    {
+      "name": "EU EUR-Lex / EBTI",
+      "url": "https://eur-lex.europa.eu/",
+      "role": "EU Binding Tariff Information & EUR 3/HS Rule Feed",
+      "fee_schedule": "$0"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "cbp_form_5106": {
+      "min_days": 2,
+      "max_days": 5,
+      "description": "CBP Form 5106 importer recordation processing"
+    },
+    "cbp_erulings_receipt": {
+      "min_days": 1,
+      "max_days": 1,
+      "description": "eRulings electronic acknowledgement"
+    },
+    "cbp_erulings_decision": {
+      "min_days": 30,
+      "max_days": 60,
+      "description": "CBP eRulings binding decision (adjustable up to 90d max, never <30d)"
+    }
+  },
+  "hard_interlocks": [
+    "AI must never unilaterally alter HS codes; licensed customs brokers or trade counsel must sign off within 15 minutes of gazette change.",
+    "CBP Form 5106 must list the importer's true physical street address, phone, and domain email (reject broker or PO-Box substitution).",
+    "Operate strictly under US de minimis suspended / post-de-minimis CBP ACE & EU EUR 3 per HS line rules via CBP eRulings and EU EBTI."
+  ],
+  "non_insurable_disclosures": [
+    "Statutory customs duties, MPF/HMF, and sovereign regulatory fees are 100% incompressible and non-insurable.",
+    "Customs false-statement penalties, cargo seizures, and UPL unlicensed brokerage enforcement are 100% non-insurable."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-13",
+      "RAF-CORE-36"
+    ],
+    "v2_op_ring": "Ring 1: Sovereign Entities & Compliance",
+    "wave_gate": "Wave 0 (Phase 0B)",
+    "spec_version": "QXP/1.0",
+    "super_route": "sovereign-anything"
+  }
+}

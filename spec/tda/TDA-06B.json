@@ -1,0 +1,92 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-06B",
+  "name": "FBO Multilateral Netting (MMNA T+0/T+1 Clean Cut-Out) & IRC \u00a7 482 FMV Peppol E-Invoicing",
+  "generation": "Gen 0",
+  "v2_op": "V2-OP-06",
+  "mq_anchors": [
+    "MQ-05",
+    "MQ-07"
+  ],
+  "reference_build_cost_usd": 2300,
+  "maturity_tier": "Wave 0 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "mmna_settlement_cycle": "T+0 intraday / T+1 bank finality Clean Cut-Out",
+    "irc_482_fmv_tolerance_pct": 5.0,
+    "internal_review_warning_band_pct": [
+      3.0,
+      5.0
+    ],
+    "rejection_latency_seconds": 0.1,
+    "peppol_ubl_fee_usd_range": [
+      0.1,
+      0.35
+    ],
+    "peppol_ap_monthly_usd_range": [
+      25,
+      99
+    ],
+    "free_text_on_settlement_bus_allowed": false,
+    "duplicate_invoice_hash_blocking": true,
+    "delaware_solvency_gate": "6 Del. C. \u00a7 18-607",
+    "unreconciled_unknown_deposit_rule": "return_to_sender_before_posting"
+  },
+  "official_portals": [
+    {
+      "name": "Storecove Peppol AP",
+      "url": "https://www.storecove.com/",
+      "role": "Peppol UBL Zero-Free-Text E-Invoice Access Point",
+      "fee_schedule": "$0.10-$0.35/doc + $25-$99/mo"
+    },
+    {
+      "name": "IRS AFR Monthly Rates",
+      "url": "https://www.irs.gov/applicable-federal-rates",
+      "role": "Statutory Inter-Entity Promissory Note Interest Floor",
+      "fee_schedule": "$0"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "peppol_ap_kyb": {
+      "min_days": 2,
+      "max_days": 7,
+      "description": "Peppol Access Point KYC verification"
+    },
+    "bank_mmna_legal_review": {
+      "min_days": 14,
+      "max_days": 30,
+      "description": "Sponsor-bank multilateral netting master agreement legal review"
+    }
+  },
+  "hard_interlocks": [
+    "Reject and kick out of MMNA within 0.1s if abs(P_invoice - P_FMV)/P_FMV > 5.0% or duplicate invoice hash detected.",
+    "Zero unstructured free text permitted on Peppol/EDI settlement messages (prompt-injection barrier).",
+    "Execute strict T+0/T+1 Clean Cut-Out; never cross-advance unpaid affiliate balances without \u00a7 18-607 solvency + IRS AFR note."
+  ],
+  "non_insurable_disclosures": [
+    "Intentional transfer-pricing fraud or IRC \u00a7 4941 self-dealing penalties (up to 200%) are 100% non-insurable.",
+    "Sponsor-bank MMNA agreement refusal requires fallback to gross cash settlement."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-05"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 0 (Phase 0B)",
+    "spec_version": "QXP/1.0",
+    "super_route": "split-anything"
+  }
+}

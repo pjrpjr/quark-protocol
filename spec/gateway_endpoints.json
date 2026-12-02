@@ -1,0 +1,10 @@
+{
+  "protocol": "QXP/1.0",
+  "repo_url": "https://github.com/pjrpjr/quark-protocol",
+  "gateway_base_url": "https://raf.fastmesh.dev",
+  "mcp_url": "https://raf.fastmesh.dev/mcp",
+  "llms_txt_url": "https://raf.fastmesh.dev/llms.txt",
+  "crucible_url": "https://raf.fastmesh.dev/crucible",
+  "handoff_synced": false,
+  "handoff_source": "default_fallback_overridable_via_QUARK_GATEWAY_URL"
+}

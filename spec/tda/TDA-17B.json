@@ -1,0 +1,107 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-17B",
+  "name": "Cloud Lab Block-Time Pooling, MPW Wafer Shuttle & CIP/SIP Swab Verification Adapter",
+  "generation": "Gen 1",
+  "v2_op": "V2-OP-17",
+  "mq_anchors": [
+    "MQ-04",
+    "MQ-13",
+    "MQ-14"
+  ],
+  "reference_build_cost_usd": 2600,
+  "maturity_tier": "Wave 1-2 / L3-LIVE + Lab Clock",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "wave1_broker_only": "Science Exchange pre-signed MSA",
+    "science_exchange_assay_usd_range": [
+      1200,
+      6500
+    ],
+    "wave2_cloud_lab_deposit_usd_range": [
+      15000,
+      45000
+    ],
+    "wave2_single_batch_invoice_cap_usd": 8500,
+    "wave2_client_daca_deposit_min_pct": 50,
+    "cip_sip_swab_usd_range": [
+      150,
+      450
+    ],
+    "cip_sip_clearance_method": "HPLC/TOC zero-residue swab",
+    "mpw_wafer_shuttle_usd_range": [
+      8000,
+      45000
+    ],
+    "wet_lab_dead_volume_loss_pct": [
+      1.2,
+      2.0
+    ],
+    "gpo_antitrust_safe_harbor_max_pct": 35.0,
+    "gpo_market_share_max_pct": 20.0,
+    "residential_ruo_allowed": false
+  },
+  "official_portals": [
+    {
+      "name": "Science Exchange",
+      "url": "https://www.scienceexchange.com/",
+      "role": "Wave 1 Pre-Signed MSA Outsourced Assay Brokerage",
+      "fee_schedule": "$1,200-$6,500/assay"
+    },
+    {
+      "name": "Emerald Cloud Lab (ECL)",
+      "url": "https://www.emeraldcloudlab.com/",
+      "role": "Wave 2+ Automated Wet-Lab Infrastructure",
+      "fee_schedule": "$15k-$45k deposit (Wave 2+)"
+    },
+    {
+      "name": "Strateos",
+      "url": "https://strateos.com/",
+      "role": "Cloud Lab Robotic Assay Execution",
+      "fee_schedule": "Commercial contract"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "science_exchange_assay": {
+      "min_days": 3,
+      "max_days": 14,
+      "description": "Pre-signed MSA outsourced assay launch (7-21d lab run)"
+    },
+    "ecl_strateos_onboarding": {
+      "min_days": 21,
+      "max_days": 60,
+      "description": "Cloud Lab safety training and protocol translation (Wave 2+)"
+    }
+  },
+  "hard_interlocks": [
+    "Wave 1 must route exclusively via Science Exchange MSA brokerage ($0 ECL deposit pre-spending before M08 >= $252k).",
+    "Block scheduling without passing zero-residue HPLC/TOC CIP/SIP swab clearance between multi-tenant batches.",
+    "Enforce <=20% market share / <=35% DOJ/FTC GPO safe harbor with zero downstream competitor price sharing."
+  ],
+  "non_insurable_disclosures": [
+    "55%-70% wet-lab negative-result rate and 1.2%-2.0% pipette dead-volume loss are irreducible physical realities.",
+    "Hub-and-spoke GPO price coordination carries 100% non-insurable Sherman Act \u00a7 1 treble damages."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-15"
+    ],
+    "v2_op_ring": "Ring 5: Cross-Industry Capacity Bus",
+    "wave_gate": "Wave 1-2",
+    "spec_version": "QXP/1.0",
+    "super_route": "make-anything"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-05B",
+  "name": "Multi-Active Licensed MoR, Pay-by-Bank Routing & Visa VAMP Anti-Assassination Shield",
+  "generation": "Gen 0",
+  "v2_op": "V2-OP-05",
+  "mq_anchors": [
+    "MQ-05",
+    "MQ-08"
+  ],
+  "reference_build_cost_usd": 2200,
+  "maturity_tier": "Wave 0 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "active_mor_providers": [
+      "Stripe Managed Payments",
+      "Paddle"
+    ],
+    "stripe_standard_fee": "2.9% + $0.30 (+1.5% intl)",
+    "stripe_managed_payments_fee": "~6.4% + $0.30",
+    "paddle_mor_fee": "5.0% + $0.50",
+    "rdr_ethoca_alert_fee_usd_range": [
+      15,
+      40
+    ],
+    "vamp_hard_circuit_breaker_pct": 0.85,
+    "vamp_warning_threshold_pct": 0.65,
+    "b2b_card_ban_threshold_usd": 1500,
+    "b2b_pay_by_bank_ramp_range_usd": [
+      800,
+      1500
+    ],
+    "forced_pay_by_bank_rails": [
+      "ACH",
+      "FedNow",
+      "Pay-by-Bank",
+      "Wire",
+      "Escrow.com"
+    ],
+    "cluster_3ds2_multiplier": 2.5,
+    "ce_3_0_evidence_enabled": true,
+    "expected_frontend_checkout_drop_pct": [
+      15,
+      25
+    ],
+    "platform_custody_balance_usd": 0
+  },
+  "official_portals": [
+    {
+      "name": "Stripe Managed Payments",
+      "url": "https://stripe.com/",
+      "role": "Licensed MoR & Card/ACH Gateway",
+      "fee_schedule": "2.9%+$0.30 standard / ~6.4%+$0.30 Managed"
+    },
+    {
+      "name": "Paddle",
+      "url": "https://www.paddle.com/",
+      "role": "Multi-Active Backup Licensed MoR",
+      "fee_schedule": "5.0% + $0.50"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "mor_kyb_approval": {
+      "min_days": 1,
+      "max_days": 5,
+      "description": "Stripe / Paddle KYB onboarding (5-10 business days for non-US controllers)"
+    },
+    "dispute_alert_resolution": {
+      "min_days": 0,
+      "max_days": 1,
+      "description": "Verifi RDR / Mastercard Ethoca pre-dispute deflection"
+    }
+  },
+  "hard_interlocks": [
+    "Zero operating-account third-party fund holding ($0 balance at all times; 18 U.S.C. \u00a7 1960).",
+    "B2B orders >= $1,500 must disable raw credit-card checkout and route exclusively to Pay-by-Bank / ACH / Escrow.com.",
+    "Halt card acceptance and shift to bank rails if rolling VAMP (TC40+TC15) reaches >= 0.85%.",
+    "Store zero raw card PAN or CVV values in logs, tickets, or databases (tokenization only)."
+  ],
+  "non_insurable_disclosures": [
+    "Unlicensed second-clearing / third-party fund holding under 18 U.S.C. \u00a7 1960 is 100% non-insurable.",
+    "Forcing Pay-by-Bank on >=$1,500 B2B orders incurs an unrecoverable 15%-25% checkout abandonment trade-off."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-04"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 0 (Phase 0A)",
+    "spec_version": "QXP/1.0",
+    "super_route": "fbo-anything"
+  }
+}

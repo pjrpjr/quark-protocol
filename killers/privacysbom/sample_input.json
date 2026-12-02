@@ -1,0 +1,24 @@
+{
+  "reference_year": 2026,
+  "fields": [
+    {"name": "patient_id", "encrypted": true, "tokenized": false},
+    {"name": "email", "encrypted": true, "tokenized": false},
+    {"name": "zip_code", "encrypted": false, "tokenized": false}
+  ],
+  "sample_records": [
+    {
+      "patient_id": "MRN-88412",
+      "email": "alice.smith@example.org",
+      "zip_code": "82101",
+      "age": 92
+    }
+  ],
+  "transfers": [
+    {
+      "source_region": "EU",
+      "dest_region": "US",
+      "mechanism": "scc",
+      "tia_completed": false
+    }
+  ]
+}

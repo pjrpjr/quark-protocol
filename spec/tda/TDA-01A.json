@@ -1,0 +1,114 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-01A",
+  "name": "Delaware / Wyoming / PCC Micro-Cell Formation & Statutory Process Clock Adapter",
+  "generation": "Gen 0",
+  "v2_op": "V2-OP-01",
+  "mq_anchors": [
+    "MQ-01",
+    "MQ-04"
+  ],
+  "reference_build_cost_usd": 2200,
+  "maturity_tier": "Wave 0 / L2-TRACK1 + L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "supported_jurisdictions": [
+      "US-DE-Series-LLC",
+      "US-WY-LLC-DUNA",
+      "Guernsey-UK-PCC"
+    ],
+    "de_filing_fee_usd": 110,
+    "de_expedite_24h_usd": 50,
+    "de_same_day_usd": 100,
+    "de_2026_hb400_franchise_tax_usd": 400,
+    "de_series_cell_fee_usd": 100,
+    "wy_filing_fee_usd": 100,
+    "wy_annual_report_min_usd": 60,
+    "registered_agent_annual_usd_range": [
+      50,
+      300
+    ],
+    "irs_ein_fee_usd": 0,
+    "irs_intl_ein_phone": "267-941-1099",
+    "irs_intl_ein_fax": "304-707-9471",
+    "solvency_statute": "6 Del. C. \u00a7 18-607",
+    "segregation_statute": "6 Del. C. \u00a7 18-215",
+    "separate_tax_entity_rule": "Treas. Reg. \u00a7 301.7701-1/-3",
+    "next_day_relogin_verification_required": true,
+    "relogin_check_time_local": "08:30"
+  },
+  "official_portals": [
+    {
+      "name": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/",
+      "role": "LLC/Series Charter & UCC-1",
+      "fee_schedule": "$110 base (+$50 24h), $400/yr DE HB 400"
+    },
+    {
+      "name": "Wyoming Secretary of State",
+      "url": "https://wyobiz.wyo.gov/",
+      "role": "WY LLC / DUNA Charter",
+      "fee_schedule": "$100 formation, $60+/yr"
+    },
+    {
+      "name": "IRS EIN Portal",
+      "url": "https://www.irs.gov/",
+      "role": "Federal EIN Issuance (CP 575 / SS-4)",
+      "fee_schedule": "$0"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "de_expedite_24h": {
+      "min_days": 0,
+      "max_days": 1,
+      "description": "Delaware 24h expedited formation"
+    },
+    "de_standard_formation": {
+      "min_days": 3,
+      "max_days": 5,
+      "description": "Delaware standard formation"
+    },
+    "irs_ein_fax_cp575": {
+      "min_days": 14,
+      "max_days": 42,
+      "description": "IRS Form SS-4 fax processing (2-6 weeks)"
+    },
+    "m01_relogin_gate": {
+      "min_days": 1,
+      "max_days": 2,
+      "description": "Mandatory logout and independent next-day portal re-login verification"
+    }
+  },
+  "hard_interlocks": [
+    "Enforce 6 Del. C. \u00a7 18-215 separate accounting per cell; never commingle assets across cells.",
+    "Cross-controller partnerships must form a separate tax entity under Treas. Reg. \u00a7 301.7701-1/-3.",
+    "Parent entities and founders must never co-sign or guarantee physical Cell-LLC facility leases (prevent CERCLA veil piercing).",
+    "Block corporate dissolution while V2-OP-15 clawback reserve locks remain active or \u00a7 18-607 solvency fails."
+  ],
+  "non_insurable_disclosures": [
+    "Piercing the corporate veil via asset commingling or parent lease guarantees creates 100% non-insurable liability.",
+    "Filing false beneficial-ownership or identity statements triggers non-insurable statutory penalties."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-01"
+    ],
+    "v2_op_ring": "Ring 1: Sovereign Entities & Compliance",
+    "wave_gate": "Wave 0 (Phase 0A)",
+    "spec_version": "QXP/1.0",
+    "super_route": "entity-anything"
+  }
+}

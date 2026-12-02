@@ -1,0 +1,97 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-10A",
+  "name": "Commit-Reveal Non-Uniform Deep-Core Sampling, Mass-Energy Balance & Dual ISO 17025 Arbitration",
+  "generation": "Gen 2",
+  "v2_op": "V2-OP-10",
+  "mq_anchors": [
+    "MQ-09",
+    "MQ-10"
+  ],
+  "reference_build_cost_usd": 2300,
+  "maturity_tier": "Wave 1-2 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "deep_core_sampling_weight_pct": 70,
+    "mass_energy_conservation_verified": true,
+    "moisture_precheck_required": true,
+    "magnetic_ferrous_removal_required": true,
+    "arbitration_labs_count": 2,
+    "lab_standard": "ISO/IEC 17025 back-to-back blind split",
+    "iso17025_assay_usd_range": [
+      150,
+      650
+    ],
+    "escrow_holdback_tail_pct_range": [
+      40,
+      45
+    ],
+    "initial_advance_cap_pct_range": [
+      55,
+      60
+    ],
+    "spot_crash_25pct_fallback_advance_pct": 30,
+    "false_negative_forfeiture_multiplier": 5,
+    "inert_powder_fraud_roi_capped": [
+      0.017,
+      0.492
+    ]
+  },
+  "official_portals": [
+    {
+      "name": "A2LA ISO/IEC 17025 Directory",
+      "url": "https://www.a2la.org/",
+      "role": "Accredited Independent Back-to-Back Assay Labs",
+      "fee_schedule": "$150-$650/sample"
+    },
+    {
+      "name": "ANAB ISO/IEC 17025 Directory",
+      "url": "https://anab.ansi.org/",
+      "role": "Dual-Blind Referee Assay Accreditation",
+      "fee_schedule": "$150-$650/sample"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "iso17025_standard_assay": {
+      "min_days": 3,
+      "max_days": 14,
+      "description": "Standard ISO 17025 blind lab turnaround"
+    },
+    "fire_assay_dual_lab_settlement": {
+      "min_days": 30,
+      "max_days": 60,
+      "description": "Refinery fire-assay and dual-lab umpire settlement"
+    }
+  },
+  "hard_interlocks": [
+    "Cap pre-assay advance at 55%-60% (drop to 30% if spot drops >=25%) and lock 40%-45% tail until fire-assay settles.",
+    "Enforce Commit-Reveal 70% deep-core sampling, moisture check, and magnetic pre-screen prior to payout.",
+    "Trigger escrow forfeiture penalty if back-to-back blind re-assay shows >=5x false-negative discrepancy."
+  ],
+  "non_insurable_disclosures": [
+    "5%-7% dry inert powder within portable LIBS +/-10%-18% tolerance leaves 1.4%-2.2% first-order residual fraud loss and 0.8%-1.4% thermal recasting loss (VULN-06).",
+    "Fire-assay sample destruction (dead volume) is physically irreversible and non-compressible."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-25"
+    ],
+    "v2_op_ring": "Ring 3: Hardware Truth & Anti-Counterfeit",
+    "wave_gate": "Wave 1-2",
+    "spec_version": "QXP/1.0",
+    "super_route": "witness-anything"
+  }
+}

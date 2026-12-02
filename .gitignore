@@ -1,0 +1,23 @@
+# Python bytecode & caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# macOS & local artifacts
+.DS_Store
+*.png
+
+# Local operational marketplace packages & receipts (never push to public OSS repo)
+market_submissions/
+publish_receipts.json
+
+# Secrets & local databases (defense-in-depth)
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.enc

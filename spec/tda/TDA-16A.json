@@ -1,0 +1,97 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-16A",
+  "name": "FRE 902(14) / eIDAS QTS Evidentiary Seal & 172-Nation NY Convention AAA/ICDR Arbitration",
+  "generation": "Gen 0",
+  "v2_op": "V2-OP-16",
+  "mq_anchors": [
+    "MQ-03",
+    "MQ-08"
+  ],
+  "reference_build_cost_usd": 2100,
+  "maturity_tier": "Wave 0 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "evidence_seal_latency_seconds": 3,
+    "evidence_standards": [
+      "US FRE 902(14)",
+      "EU eIDAS QTS"
+    ],
+    "ny_convention_signatory_states": 172,
+    "standard_clause_embedding_fee_usd": 0,
+    "aaa_expedited_claim_cap_usd": 75000,
+    "aaa_initial_filing_fee_usd": 925,
+    "aaa_final_fee_usd": 800,
+    "aaa_arbitrator_fee_usd": 1350,
+    "aaa_arbitrator_fee_ny_ca_usd": 1450,
+    "digicert_eidas_annual_usd_range": [
+      276,
+      420
+    ],
+    "digicert_eseal_annual_min_usd": 1476,
+    "retention_lien_notice_hours": 72,
+    "single_bit_tamper_invalidation": true
+  },
+  "official_portals": [
+    {
+      "name": "AAA / ICDR Arbitration",
+      "url": "https://www.adr.org/",
+      "role": "172-Nation New York Convention Fast-Track Commercial Arbitration",
+      "fee_schedule": "$0 clause / $925+$800+$1,350 (<$75k)"
+    },
+    {
+      "name": "DigiCert eIDAS QTS",
+      "url": "https://www.digicert.com/",
+      "role": "Qualified Timestamping & FRE 902(14) Hashing",
+      "fee_schedule": "$276-$420/yr ($1,476+ eSeal)"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "clause_embedding": {
+      "min_days": 0,
+      "max_days": 0,
+      "description": "Immediate Click-SLA arbitration clause embedding"
+    },
+    "digicert_org_vetting": {
+      "min_days": 3,
+      "max_days": 7,
+      "description": "Qualified timestamp certificate validation"
+    },
+    "aaa_expedited_award": {
+      "min_days": 30,
+      "max_days": 60,
+      "description": "AAA/ICDR expedited arbitral filing to award"
+    }
+  },
+  "hard_interlocks": [
+    "Any 1-bit mismatch in the hardware/QTS evidence hash chain invalidates automated submission and escalates to licensed counsel.",
+    "Every arbitration clause and demand package must display the explicit UPL non-attorney disclaimer and pass Anti-SLAPP counsel review before adversarial threats."
+  ],
+  "non_insurable_disclosures": [
+    "Unauthorized Practice of Law (UPL) fines and Anti-SLAPP adverse attorney-fee awards are 100% non-insurable.",
+    "Sovereign or non-signatory asset immunities outside the 172 New York Convention jurisdictions remain uninsurable."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-03",
+      "RAF-CORE-24"
+    ],
+    "v2_op_ring": "Ring 4: MGA, Escrow & Enforcement",
+    "wave_gate": "Wave 0 (Gen 0 Anchor)",
+    "spec_version": "QXP/1.0",
+    "super_route": "enforce-anything"
+  }
+}

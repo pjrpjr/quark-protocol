@@ -1,0 +1,109 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-19A",
+  "name": "FMC NVOCC HBL Micro-LCL, Post-De-Minimis DDP, FTZ Short-Term Pallet & GDP Cold-Chain Adapter",
+  "generation": "Gen 3",
+  "v2_op": "V2-OP-19",
+  "mq_anchors": [
+    "MQ-02",
+    "MQ-16"
+  ],
+  "reference_build_cost_usd": 2700,
+  "maturity_tier": "Wave 1-3 / L3-LIVE + L1-Clock",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "wave1_zero_continuous_bond_agency_only": true,
+    "wave2_continuous_customs_bond_required": true,
+    "independent_hbl_per_shipper": true,
+    "micro_lcl_hbl_usd_range": [
+      350,
+      1200
+    ],
+    "chemtrec_annual_usd_range": [
+      500,
+      1500
+    ],
+    "un_1a2_x_ddr_drum_usd_range": [
+      180,
+      320
+    ],
+    "office_lithium_inventory_kg_max": 0,
+    "warehouse_lithium_clearance_days_max": 150,
+    "micro_warehouse_lithium_cap_kg": [
+      300,
+      500
+    ],
+    "unprepaid_lfp_accepted": false,
+    "basel_pic_non_oecd_unsorted_ewaste_prohibited": true,
+    "ntn_sms_voice_physically_stripped": true,
+    "leo_usable_volume_ratio": "18-20U usable out of 24U gross"
+  },
+  "official_portals": [
+    {
+      "name": "FMC Licensed NVOCC / Flexport",
+      "url": "https://www.fmc.gov/",
+      "role": "Independent House Bill of Lading (HBL) Micro-LCL Consolidation",
+      "fee_schedule": "$350-$1,200/HBL"
+    },
+    {
+      "name": "CHEMTREC Hazmat",
+      "url": "https://www.chemtrec.com/",
+      "role": "24/7 Hazmat / UN38.3 / DDR Emergency Response",
+      "fee_schedule": "$500-$1,500/yr"
+    },
+    {
+      "name": "EPA RCRAInfo e-Manifest",
+      "url": "https://rcrainfo.epa.gov/",
+      "role": "Generator-Direct Hazardous Waste e-Manifest to R2v3/TSDF",
+      "fee_schedule": "$0 EPA CDX"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "nvocc_hbl_booking": {
+      "min_days": 3,
+      "max_days": 7,
+      "description": "Independent Micro-LCL HBL issuance"
+    },
+    "continuous_bond_underwriting": {
+      "min_days": 5,
+      "max_days": 10,
+      "description": "Continuous customs bond issuance (Wave 2+)"
+    },
+    "lithium_storage_forced_clearance": {
+      "min_days": 150,
+      "max_days": 150,
+      "description": "Mandatory 150-day maximum lithium module clearance deadline"
+    }
+  },
+  "hard_interlocks": [
+    "Issue an independent HBL per shipper; zero hazmat/UN38.3 co-loading with general freight; Wave 1 acts as per-shipment dry-goods/FTZ-pallet agent only ($0 own bond/block lease).",
+    "Maintain 0 kg lithium batteries in office suites, force 150-day warehouse removal, pack damaged cells in UN 1A2/X DDR Class-9 drums, refuse unprepaid pure LFP cells, and require generator-signed EPA e-Manifest to R2v3/TSDF.",
+    "Export zero unsorted e-waste to non-OECD countries (Basel PIC); strip voice/SMS from 3GPP NTN SIMs; enforce EAR99/BIS CCATS + FAA Part 440 for any orbital cargo."
+  ],
+  "non_insurable_disclosures": [
+    "CERCLA Arranger strict joint-and-several cleanup liability above $2M-$5M EIL limits and RCRA/Basel criminal penalties are 100% non-insurable (VULN-04).",
+    "Export-control (ITAR) and FAA Part 440 cross-waiver exclusions are non-insurable."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-29"
+    ],
+    "v2_op_ring": "Ring 5: Cross-Industry Capacity Bus",
+    "wave_gate": "Wave 1-3",
+    "spec_version": "QXP/1.0",
+    "super_route": "ship-anything"
+  }
+}

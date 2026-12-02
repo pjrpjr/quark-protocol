@@ -1,0 +1,80 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-01C",
+  "name": "Day 7/14 Cash-Receipt Guillotine, Tier Promotion & 45d Dormancy / 50km Relocation Gate",
+  "generation": "Gen 3",
+  "v2_op": "V2-OP-01",
+  "mq_anchors": [
+    "MQ-01",
+    "MQ-04"
+  ],
+  "reference_build_cost_usd": 1800,
+  "maturity_tier": "Wave 0-3 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "day7_warning_gate_days": 7,
+    "day14_guillotine_days": 14,
+    "min_external_paid_orders_to_survive_day14": 1,
+    "simulated_dry_run_score": 0,
+    "relocation_reverify_distance_km": 50,
+    "dormancy_reverify_days": 45,
+    "tier_progression": [
+      "Gray-Tier0",
+      "Silver-Tier1",
+      "Platinum-Tier2"
+    ],
+    "alpha_weekly_hours_cap": 45.0,
+    "daily_high_risk_decisions_cap": 10.5,
+    "alpha_daily_decisions_target": 7.8
+  },
+  "official_portals": [
+    {
+      "name": "Delaware Division of Corporations",
+      "url": "https://corp.delaware.gov/",
+      "role": "Cell Status & Good-Standing Verification",
+      "fee_schedule": "$50-$110"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "day14_guillotine_window": {
+      "min_days": 14,
+      "max_days": 14,
+      "description": "Hard Day-14 external-cash cutoff for unvalidated branches"
+    },
+    "dormancy_reverification": {
+      "min_days": 45,
+      "max_days": 45,
+      "description": "Mandatory Tier-0 re-verification after 45 days inactivity"
+    }
+  },
+  "hard_interlocks": [
+    "Terminate any branch with $0 non-affiliated external cash receipts at Day 14; simulations and self-dealt orders score 0.",
+    "Reset to Tier-0 re-verification upon >=50 km warehouse relocation or >=45 days dormancy.",
+    "Enforce <=45h/week founder bandwidth and <=10.5 high-risk decisions/day during single-threaded Wave 0."
+  ],
+  "non_insurable_disclosures": [
+    "Retaining zero-revenue zombie cells past Day 14 destroys Pack Alpha W08 cash survival floor ($15,400 >= $12,000)."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-33"
+    ],
+    "v2_op_ring": "Ring 1: Sovereign Entities & Compliance",
+    "wave_gate": "Wave 0-3",
+    "spec_version": "QXP/1.0",
+    "super_route": "entity-anything"
+  }
+}

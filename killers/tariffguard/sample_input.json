@@ -1,0 +1,33 @@
+{
+  "hts_code": "8507.60.00.20",
+  "origin_country": "VN",
+  "eruling_number": "N334512",
+  "eruling_verified_in_cross": true,
+  "merchandise_facts_match": true,
+  "rules_of_origin": {
+    "adjusted_value_usd": 100.0,
+    "rvc_threshold_build_down_pct": 55.0,
+    "rvc_threshold_build_up_pct": 45.0,
+    "manufacturing_operations": [
+      "cell_manufacturing",
+      "pcb_smt_assembly",
+      "firmware_and_calibration"
+    ],
+    "materials": [
+      {
+        "description": "Domestic Lithium Cathode Foil",
+        "hs_code": "2825.20.00.00",
+        "originating": true,
+        "origin_country": "VN",
+        "value_usd": 52.0
+      },
+      {
+        "description": "Imported BMS Controller IC",
+        "hs_code": "8542.31.00.00",
+        "originating": false,
+        "origin_country": "CN",
+        "value_usd": 24.0
+      }
+    ]
+  }
+}

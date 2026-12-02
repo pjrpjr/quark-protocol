@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/pjrpjr/quark-protocol/blob/main/spec/tda_schema.json",
+  "title": "Quark-Protocol Static Task/Domain Adapter (TDA) Schema",
+  "description": "Strict pure-static QXP v1.0 TDA schema permitting ONLY 18 declarative top-level keys and zero executable code, state machines, or second-generation glue.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tda_id",
+    "name",
+    "generation",
+    "v2_op",
+    "mq_anchors",
+    "reference_build_cost_usd",
+    "maturity_tier",
+    "pillar_dependencies",
+    "static_parameters",
+    "official_portals",
+    "statutory_wait_clocks_days",
+    "hard_interlocks",
+    "non_insurable_disclosures",
+    "royalty_split",
+    "upl_disclaimer",
+    "independent_alternative_notice",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "qxp-tda/1.0"
+    },
+    "tda_id": {
+      "type": "string",
+      "pattern": "^TDA-(0[1-9]|1[0-9]|2[0-4])[A-C]$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 160
+    },
+    "generation": {
+      "type": "string",
+      "enum": ["Gen 0", "Gen 1", "Gen 2", "Gen 3"]
+    },
+    "v2_op": {
+      "type": "string",
+      "pattern": "^V2-OP-(0[1-9]|1[0-9]|2[0-4])$"
+    },
+    "mq_anchors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^MQ-(0[1-9]|1[0-6])$"
+      }
+    },
+    "reference_build_cost_usd": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 3500
+    },
+    "maturity_tier": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 80
+    },
+    "pillar_dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v2_op_05_zero_custody",
+        "v2_op_09_readonly_hardware",
+        "v2_op_14_escrow_lockbox",
+        "waivable"
+      ],
+      "properties": {
+        "v2_op_05_zero_custody": {
+          "const": true
+        },
+        "v2_op_09_readonly_hardware": {
+          "const": true
+        },
+        "v2_op_14_escrow_lockbox": {
+          "const": true
+        },
+        "waivable": {
+          "const": false
+        }
+      }
+    },
+    "static_parameters": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "official_portals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "url", "role"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 3
+          },
+          "fee_schedule": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "statutory_wait_clocks_days": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["min_days", "max_days", "description"],
+        "properties": {
+          "min_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_days": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string",
+            "minLength": 3
+          }
+        }
+      }
+    },
+    "hard_interlocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "non_insurable_disclosures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "royalty_split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "maintainer_share_pct",
+        "platform_fund_custody_usd",
+        "settlement_rail"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "M-RCP-07"
+        },
+        "maintainer_share_pct": {
+          "const": 20
+        },
+        "platform_fund_custody_usd": {
+          "const": 0
+        },
+        "settlement_rail": {
+          "const": "bank_as_record_fbo_mor_x402_source_split"
+        }
+      }
+    },
+    "upl_disclaimer": {
+      "type": "string",
+      "minLength": 24
+    },
+    "independent_alternative_notice": {
+      "type": "string",
+      "minLength": 24
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["raf_cores", "v2_op_ring", "wave_gate", "spec_version"],
+      "properties": {
+        "raf_cores": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "v2_op_ring": {
+          "type": "string",
+          "minLength": 3
+        },
+        "wave_gate": {
+          "type": "string",
+          "minLength": 3
+        },
+        "spec_version": {
+          "type": "string",
+          "const": "QXP/1.0"
+        },
+        "super_route": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

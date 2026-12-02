@@ -1,0 +1,231 @@
+{
+  "schema_version": "qxp-mq16/1.0",
+  "protocol": "QXP/1.0",
+  "frozen": true,
+  "axiom_count": 16,
+  "canonicalization": "sha256(json.dumps(axioms, sort_keys=True, separators=(\",\", \":\"), ensure_ascii=True))",
+  "axioms_sha256": "78925a71adfeee5219fb1795cb6564b3ca714c6526cea1a6fec372e2d356aa1e",
+  "families": {
+    "Q1": "Sovereign Law, Identity & Incompressible Clocks (MQ-01..04)",
+    "Q2": "Zero-Custody Clearing, Escrow & Parametric Risk Transfer (MQ-05..08)",
+    "Q3": "Hardware Truth, Witnessing & Licensed Red-Stamps (MQ-09..12)",
+    "Q4": "Shared Compliance Infrastructure, Physical Processing & Logistics (MQ-13..16)"
+  },
+  "axioms": [
+    {
+      "id": "MQ-01",
+      "family": "Q1",
+      "family_name": "Sovereign Law, Identity & Incompressible Clocks",
+      "name": "Sovereign Legal Personality, Unique Identifier & Segregated Micro-Cell Container",
+      "definition": "Only sovereign state authorities can charter limited-liability legal containers, tax/customs identifiers, and statutory process clocks.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-01",
+        "V2-OP-04"
+      ],
+      "immutable_constraint": "No TDA or automation may fabricate legal personality, commingle assets across distinct Cell-LLCs, allow parent lease guarantees for physical mining cells, or bypass 6 Del. C. \u00a7\u00a7 18-215 / 18-607 solvency gates."
+    },
+    {
+      "id": "MQ-02",
+      "family": "Q1",
+      "family_name": "Sovereign Law, Identity & Incompressible Clocks",
+      "name": "Sovereign Authoritative Ledgers, Scarce Quota Allocation & Port-of-Entry Recordation",
+      "definition": "Irreversible legal state transitions in patent, land, regulatory, customs ACE, and eBL registries require sovereign or statutory port-of-entry write operations.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-02",
+        "V2-OP-17",
+        "V2-OP-19"
+      ],
+      "immutable_constraint": "AI systems must never alter HS codes, customs declarations, or statutory filings without licensed broker/counsel sign-off or rely on retired portals or legacy citations."
+    },
+    {
+      "id": "MQ-03",
+      "family": "Q1",
+      "family_name": "Sovereign Law, Identity & Incompressible Clocks",
+      "name": "Statutory Judicial Enforcement, Border Interdiction & Claim Monetization",
+      "definition": "Cross-border contract remedies rely on state judicial coercion, customs holds, and 172-nation New York Convention arbitral award enforceability.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-16"
+      ],
+      "immutable_constraint": "Evidentiary packages must preserve FRE 902(14) / eIDAS QTS hash integrity and include explicit non-lawyer UPL disclaimers; disputed or altered evidence hashes freeze enforcement immediately."
+    },
+    {
+      "id": "MQ-04",
+      "family": "Q1",
+      "family_name": "Sovereign Law, Identity & Incompressible Clocks",
+      "name": "Incompressible Statutory, Biological & Craft-Apprenticeship Time Clocks",
+      "definition": "Government reviews, biological toxicology, tax clearance, and 3-5 year master-craft skill formation impose physical and legal wait times immune to software acceleration.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-02",
+        "V2-OP-03",
+        "V2-OP-17",
+        "V2-OP-20"
+      ],
+      "immutable_constraint": "Cash-flow models and TDAs must never compress or skip statutory/physical wait clocks (e.g., 45d IRS IRIS TCC, 30-60d CBP eRulings, 60-180d Drawback/AusIndustry, 180d negative-data lock, ~191d IRS Form 1023, 180-270d launch cadence)."
+    },
+    {
+      "id": "MQ-05",
+      "family": "Q2",
+      "family_name": "Zero-Custody Clearing, Escrow & Parametric Risk Transfer",
+      "name": "Licensed Zero-Custody FBO Sub-Ledgers, Real-Time Clearing Rails & Source Waterfall Splits",
+      "definition": "All fiat principal must flow directly through licensed Bank-as-Record FBO ledgers, licensed MoRs, or non-custodial source-split rails with zero platform custody.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-05",
+        "V2-OP-06",
+        "V2-OP-07"
+      ],
+      "immutable_constraint": "Platform custody of third-party funds must remain strictly $0 at every instant (18 U.S.C. \u00a7 1960); single-bank concentration obeys <=55% (D0-59) -> <=35% (D60+) -> <=19.5% (steady state) with <4h failover and VAMP < 0.85%."
+    },
+    {
+      "id": "MQ-06",
+      "family": "Q2",
+      "family_name": "Zero-Custody Clearing, Escrow & Parametric Risk Transfer",
+      "name": "Objective Receipt Escrow Lockboxes, Control Agreements & Hardware-Gated Release",
+      "definition": "Non-instantaneous B2B and scientific transactions lock buyer funds in third-party Escrow.com or bank DACA lockboxes released strictly on objective cryptographic/oracle receipts.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-14",
+        "V2-OP-15"
+      ],
+      "immutable_constraint": "Subjective verbal release and prepaying R&D from locked buyer pre-order funds are permanently forbidden; release requires hardware-signed V2-OP-09, C2PA, or ISO 17025 verification."
+    },
+    {
+      "id": "MQ-07",
+      "family": "Q2",
+      "family_name": "Zero-Custody Clearing, Escrow & Parametric Risk Transfer",
+      "name": "Self-Liquidating Receivables Securitization, CCP Clearing & Sovereign Tax-Credit Monetization",
+      "definition": "Non-dilutive working capital arises from T-Bill micro-treasury sweeps, IRC \u00a7 482 FMV inter-entity notes, verified-receipt factoring, and compliant tax-credit monetization.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-07",
+        "V2-OP-08"
+      ],
+      "immutable_constraint": "Enforce global invoice-hash deduplication against multi-jurisdiction double-dipping (US IRC \u00a7 41 / Aus 43.5% / NIH SBIR), prohibit related-party IRC \u00a7 6418 transfers (>50%), enforce FMV +/-5% via Peppol, and lock 18-60 month clawback reserves."
+    },
+    {
+      "id": "MQ-08",
+      "family": "Q2",
+      "family_name": "Zero-Custody Clearing, Escrow & Parametric Risk Transfer",
+      "name": "Licensed Per-Transaction Micro-Insurance, White-Label Surety & Parametric Auto-Settlement",
+      "definition": "Tail operational, environmental, specie, and tax-clawback risks transfer to licensed carriers/MGAs via compartmentalized sub-policies and parametric triggers.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-13",
+        "V2-OP-15",
+        "V2-OP-16"
+      ],
+      "immutable_constraint": "Maintain strict one-entity-one-sub-policy-one-COI-one-loss-run isolation under MGA wrappers; abolish unlicensed cross-merchant indemnity pools; never pool non-insurable statutory penalties."
+    },
+    {
+      "id": "MQ-09",
+      "family": "Q3",
+      "family_name": "Hardware Truth, Witnessing & Licensed Red-Stamps",
+      "name": "Physical Blind-Sample Isolation, Read-Only Instrument Binary Hash Signing & Provenance Fingerprints",
+      "definition": "Hardware acquisition boxes physically sever transmit/writeback pins and sign raw instrument binary streams within 100 ms alongside mains ENF correlation.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-09",
+        "V2-OP-10"
+      ],
+      "immutable_constraint": "Sensors and ATECC608B/TPM capture units must be physically read-only with zero PLC/DCS/safety-relay writeback capability; any tampering or ENF mismatch rejects signing within 0.1s."
+    },
+    {
+      "id": "MQ-10",
+      "family": "Q3",
+      "family_name": "Hardware Truth, Witnessing & Licensed Red-Stamps",
+      "name": "Orbital/Aerial Sensing, Hardware-Chip C2PA Mobile Witnessing & Confidential Enclave Verification",
+      "definition": "Triangulated reality truth combines smartphone Secure-Enclave C2PA/ProofMode witnessing, open orbital SAR/weather feeds, and SEV-SNP/TDX/Nitro confidential enclaves.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-10",
+        "V2-OP-11"
+      ],
+      "immutable_constraint": "Reject unstructured free text on settlement buses; enforce >=15m lag and >=10 unrelated entities for market congestion feeds; blur bystander PII; preserve CC BY 4.0 openness without extra DRM."
+    },
+    {
+      "id": "MQ-11",
+      "family": "Q3",
+      "family_name": "Hardware Truth, Witnessing & Licensed Red-Stamps",
+      "name": "Physical Tamper-Evident Seals, Multi-Axis Shock/Thermal Blackboxes & Final Green-Tag Custody Handoff",
+      "definition": "Physical custody transfers rely on ISO 17712 bolt seals, ShockLog telemetry, non-destructive X-Ray/ultrasonic checks, and Surface PUF / ESPR DPP passports.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-12"
+      ],
+      "immutable_constraint": "Public Surface PUF checks return binary true/false only while encrypting micron coordinates; human food, pharma, and pet food strictly prohibit chemical tracers; GS1/DPP markers sit on external packaging only."
+    },
+    {
+      "id": "MQ-12",
+      "family": "Q3",
+      "family_name": "Hardware Truth, Witnessing & Licensed Red-Stamps",
+      "name": "Licensed Human Professional Sign-Off, Decoupled Blind Review & Specialist Field Guilds",
+      "definition": "Regulated stamps (lawyers, CPAs, PEs, customs brokers, physicians) require verified active licenses with compensation 100% decoupled from PASS/REJECT outcomes.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-03",
+        "V2-OP-04",
+        "V2-OP-22"
+      ],
+      "immutable_constraint": "Enforce M-RCP-35 5% golden traps, 15% blind overlap, 100% right of refusal, Day-0 soul IP isolation, Gate B4 <=15% scientist bandwidth cap, and Track 2 six public redlines."
+    },
+    {
+      "id": "MQ-13",
+      "family": "Q4",
+      "family_name": "Shared Compliance Infrastructure, Physical Processing & Logistics",
+      "name": "Shared Compliant Mother Facilities, Idle Heavy-Asset Time-Slicing & MOQ-Shattering Micro-Manufacturing",
+      "definition": "Small-batch production and wet-lab R&D operate on Cloud Labs, MUD/cGMP co-lines, and MPW wafer shuttles with verified CIP/SIP clearance.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-17",
+        "V2-OP-20"
+      ],
+      "immutable_constraint": "Require zero-residue HPLC/TOC CIP/SIP swab clearance between runs, <=35% GPO antitrust safe harbor, and strict block on residential RUO deliveries."
+    },
+    {
+      "id": "MQ-14",
+      "family": "Q4",
+      "family_name": "Shared Compliance Infrastructure, Physical Processing & Logistics",
+      "name": "Precision Silicon/Bio-Manufacturing, Heavy Refining Micro-Batches & Extreme Resilience Engineering",
+      "definition": "Heavy industrial processing, urban mining HEPA dismantling, NRTL/PLe robotics, and off-grid bio-cryo/RO survival operate under strict safety and environmental barriers.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-17",
+        "V2-OP-18",
+        "V2-OP-20",
+        "V2-OP-24"
+      ],
+      "immutable_constraint": "Zero office lithium storage or grinding; mandatory HEPA hub + UN 1A2/X DDR + 150d clearance; buyer-prepaid LFP disposal; W-2 EOR for fixed-shift teleop/apprentices; 90d OEM part swap post-reconnection."
+    },
+    {
+      "id": "MQ-15",
+      "family": "Q4",
+      "family_name": "Shared Compliance Infrastructure, Physical Processing & Logistics",
+      "name": "Grid Energy Interconnect, Negative-Price Storage, IoT eSIM/NTN & Orbital Telemetry Links",
+      "definition": "Grid battery arbitrage, IEEE 1547 islanding microgrids, GSMA SGP.32 / 3GPP NTN IoT telemetry, and purely civil LEO rideshares operate under export and spectrum law.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-19",
+        "V2-OP-20",
+        "V2-OP-24"
+      ],
+      "immutable_constraint": "3GPP NTN links physically strip voice and SMS/OTP capability; emergency diesel gensets obey EPA RICE non-arbitrage; >=40% SOC floor; orbital payloads strictly civil EAR99/BIS CCATS + FAA Part 440."
+    },
+    {
+      "id": "MQ-16",
+      "family": "Q4",
+      "family_name": "Shared Compliance Infrastructure, Physical Processing & Logistics",
+      "name": "Wide-Area Heavy Freight, Sovereign Free-Zone Micro-Cells, Micro-LCL Consolidation & Last-Mile Distribution",
+      "definition": "Cross-border micro-freight uses independent FMC NVOCC House Bills of Lading (HBL), post-de-minimis DDP compliance, FTZ short-term pallet cells, and GDP cold chain.",
+      "frozen": true,
+      "v2_op_anchors": [
+        "V2-OP-19",
+        "V2-OP-20"
+      ],
+      "immutable_constraint": "Each shipper requires an independent HBL preventing customs container cross-contamination; zero hazmat/UN38.3 co-loading with general freight; zero un-sorted e-waste export to non-OECD states (Basel PIC)."
+    }
+  ]
+}

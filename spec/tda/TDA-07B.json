@@ -1,0 +1,90 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-07B",
+  "name": "90-Day 4-Source Verified-Receipt Non-Dilutive Credit, FCI/EDI Factoring & FX Hedge Adapter",
+  "generation": "Gen 3",
+  "v2_op": "V2-OP-07",
+  "mq_anchors": [
+    "MQ-05",
+    "MQ-07"
+  ],
+  "reference_build_cost_usd": 2300,
+  "maturity_tier": "Wave 2-3 / L2 + L1 Clock",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "receipt_lookback_days": 90,
+    "four_verified_sources": [
+      "Bank_camt053",
+      "V2_OP_09_Hardware",
+      "Escrow_DACA",
+      "Sovereign_Tax_Customs"
+    ],
+    "equity_dilution_pct": 0,
+    "edi_standard": "ANSI X12 EDI 810",
+    "factoring_framework": "FCI Two-Factor International Factoring",
+    "sec_506c_accredited_institutions_only": true,
+    "retail_solicitation_prohibited": true,
+    "fx_hedging_spread_bps": [
+      12,
+      25
+    ],
+    "unsecured_offline_credit_prohibited": true
+  },
+  "official_portals": [
+    {
+      "name": "SEC EDGAR Form D",
+      "url": "https://www.sec.gov/",
+      "role": "Reg D Rule 506(c) Institutional Filing",
+      "fee_schedule": "$0 federal ($100-$500 state Blue Sky + counsel)"
+    },
+    {
+      "name": "FCI Global Factoring",
+      "url": "https://fci.nl/",
+      "role": "Two-Factor Cross-Border Receivables Factoring",
+      "fee_schedule": "Commercial factoring spread"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "sec_form_id": {
+      "min_days": 2,
+      "max_days": 5,
+      "description": "SEC EDGAR Form ID filing access"
+    },
+    "verified_receipt_seasoning": {
+      "min_days": 90,
+      "max_days": 90,
+      "description": "Mandatory 90-day 4-source receipt track record"
+    }
+  },
+  "hard_interlocks": [
+    "Block credit underwriting unless backed by >=90 days of unforgeable 4-source hardware/FBO/Escrow/official receipts.",
+    "SEC Rule 506(c) debt pools accept verified accredited institutions only; retail participation is blocked in 0.1s.",
+    "Offline emergency vouchers must never exceed 100% of pre-crisis deposited cash balance (zero unlicensed lending)."
+  ],
+  "non_insurable_disclosures": [
+    "Unregistered retail securities offerings trigger non-insurable SEC/state enforcement and rescission liability.",
+    "Receivables default exceeding factoring recourse caps remains borne by the SPV/borrower."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-32"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 2-3",
+    "spec_version": "QXP/1.0",
+    "super_route": "treasury-anything"
+  }
+}

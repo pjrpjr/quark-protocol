@@ -1,0 +1,93 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-08C",
+  "name": "US CBP Drawback / PSC, EU 13th VAT Refund & 48h Non-Recourse Bridge Reserve Adapter",
+  "generation": "Gen 3",
+  "v2_op": "V2-OP-08",
+  "mq_anchors": [
+    "MQ-04",
+    "MQ-07"
+  ],
+  "reference_build_cost_usd": 2100,
+  "maturity_tier": "Wave 1-3 / L3-LIVE + L1-Clock",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "upfront_scan_retainer_settlement_days": [
+      28,
+      58
+    ],
+    "official_drawback_vat_payout_days": [
+      60,
+      180
+    ],
+    "strict_cashflow_ledger_separation": true,
+    "wave0_1_bridge_lending_allowed": false,
+    "wave2_bridge_apr_pct_range": [
+      12,
+      18
+    ],
+    "clawback_reserve_months_range": [
+      18,
+      60
+    ],
+    "tax_portal": "IRS IRIS",
+    "iris_tcc_lead_days": 45
+  },
+  "official_portals": [
+    {
+      "name": "CBP ACE Drawback / PSC",
+      "url": "https://www.cbp.gov/",
+      "role": "US Duty Drawback & Post-Summary Correction Filing",
+      "fee_schedule": "$0 govt fee"
+    },
+    {
+      "name": "IRS IRIS",
+      "url": "https://www.irs.gov/iris",
+      "role": "Withholding & Information Return Compliance",
+      "fee_schedule": "$0 (45d TCC lead)"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "upfront_audit_retainer": {
+      "min_days": 28,
+      "max_days": 58,
+      "description": "Wave 1 upfront file preparation fee collection"
+    },
+    "cbp_drawback_official_payout": {
+      "min_days": 60,
+      "max_days": 180,
+      "description": "US CBP Drawback / EU 13th VAT sovereign disbursement"
+    }
+  },
+  "hard_interlocks": [
+    "Never book 60-180 day official refund disbursements as immediate Wave 0/1 operating cash; separate upfront prep retainers (28-58d) from contingent success fees.",
+    "Wave 0/1 must not advance cash loans or act as collection payee for client tax-refund checks (\u00a7 1960 barrier).",
+    "Verify Day-14 IRS IRIS TCC application alert and retain 18-60 month clawback reserves."
+  ],
+  "non_insurable_disclosures": [
+    "Unlicensed bridge lending or handling client refund proceeds triggers non-insurable 18 U.S.C. \u00a7 1960 liability.",
+    "Official customs/tax audit adjustments over 18-60 months trigger direct clawback liability."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-31"
+    ],
+    "v2_op_ring": "Ring 2: Zero-Custody Finance & Treasury",
+    "wave_gate": "Wave 1-3",
+    "spec_version": "QXP/1.0",
+    "super_route": "taxcredit-anything"
+  }
+}

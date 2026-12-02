@@ -1,0 +1,11 @@
+{
+  "fcra_covered": true,
+  "match_threshold": 0.68,
+  "entity": {
+    "name": "Sberbаnk PJSC",
+    "country": "RU",
+    "ein": "45-3829104",
+    "lei": "5493001KJTIIGC8Y1R12"
+  },
+  "watchlist_csv": "id,list_type,program,name,aliases,country\nCUSTOM-901,OFAC_SDN,CYBER2,Evil Proxy Holding Ltd,Evil Proxy LLC;EPH Group,IR\n"
+}

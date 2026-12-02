@@ -1,0 +1,32 @@
+{
+  "destination_country": "US",
+  "transport_mode": "ocean",
+  "entry_type": "formal",
+  "claim_de_minimis": false,
+  "freight_usd": 420.0,
+  "insurance_usd": 45.0,
+  "importer_of_record": {
+    "name": "Acme Hardware Imports LLC",
+    "street": "450 Harbor Industrial Way, Suite 210",
+    "city": "Tacoma",
+    "state": "WA",
+    "postal_code": "98421",
+    "country": "US"
+  },
+  "items": [
+    {
+      "sku": "PWR-MOD-8507",
+      "hs_code": "8507.60.00.20",
+      "origin_country": "CN",
+      "quantity": 100,
+      "unit_price_usd": 38.5
+    },
+    {
+      "sku": "STEEL-BRK-7326",
+      "hs_code": "7326.90.86.88",
+      "origin_country": "VN",
+      "quantity": 250,
+      "unit_price_usd": 6.0
+    }
+  ]
+}

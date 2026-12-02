@@ -1,0 +1,93 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-12C",
+  "name": "Polarized Surface PUF (Hidden Micron Coordinates), EU ESPR DPP & Zero-Food-Tracer GS1 Adapter",
+  "generation": "Gen 2",
+  "v2_op": "V2-OP-12",
+  "mq_anchors": [
+    "MQ-11"
+  ],
+  "reference_build_cost_usd": 2200,
+  "maturity_tier": "Wave 1-2 / L2-TRACK1 + L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "surface_puf_kit_usd_range": [
+      1800,
+      4500
+    ],
+    "puf_public_interface": "binary_authentic_boolean_only",
+    "puf_micron_coordinates_encrypted": true,
+    "gs1_single_gtin_usd": 30,
+    "gs1_prefix_usd_range": [
+      250,
+      750
+    ],
+    "gs1_renewal_annual_usd_range": [
+      50,
+      150
+    ],
+    "espr_dpp_dual_layer_permissions": true,
+    "mud_batch_size_units": [
+      200,
+      300
+    ],
+    "food_pharma_pet_chemical_tracers_allowed": false,
+    "packaging_markers_non_edible_external_only": true
+  },
+  "official_portals": [
+    {
+      "name": "GS1 US",
+      "url": "https://www.gs1us.org/",
+      "role": "Official GTIN / Digital Link Barcode Allocation",
+      "fee_schedule": "$30 single / $250-$750 prefix"
+    },
+    {
+      "name": "EU ESPR Digital Product Passport",
+      "url": "https://commission.europa.eu/",
+      "role": "EU Ecodesign Digital Product Passport Compliance",
+      "fee_schedule": "Registry schedule"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "gs1_gtin_issuance": {
+      "min_days": 0,
+      "max_days": 1,
+      "description": "Online GS1 barcode generation"
+    },
+    "puf_optics_calibration": {
+      "min_days": 5,
+      "max_days": 14,
+      "description": "Polarized optical/acoustic Surface PUF kit shipping and calibration"
+    }
+  },
+  "hard_interlocks": [
+    "Public Surface PUF endpoints return authentic/counterfeit binary verdict only; never expose underlying micron 3D coordinates.",
+    "Zero ppb chemical tracers or digital-watermark chemicals may ever enter human food, pharmaceuticals, or pet food.",
+    "Verify GS1 assignment with legal EIN and physical street address; retain 980nm covert anti-diversion markers strictly on external packaging."
+  ],
+  "non_insurable_disclosures": [
+    "Unapproved food/drug adulteration or exposing cloneable PUF micron geometry causes non-insurable regulatory and brand-loss damages."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-27"
+    ],
+    "v2_op_ring": "Ring 3: Hardware Truth & Anti-Counterfeit",
+    "wave_gate": "Wave 1-2",
+    "spec_version": "QXP/1.0",
+    "super_route": "fingerprint-anything"
+  }
+}

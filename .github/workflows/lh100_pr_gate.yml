@@ -1,0 +1,31 @@
+name: LH-100 Constitutional PR Gate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  lh100-pr-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib-only, zero third-party deps)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify POSIX sh syntax of install.sh
+        run: sh -n install.sh
+
+      - name: Run LH-100 Anti-Second-Gen-Glue Gate on all 30 TDAs
+        run: python3 -E -s -B -W error -m quark_cli lh100 spec/tda/
+
+      - name: Run strict QXP/1.0 spec, TDA $68,100 sum, and hygiene checks
+        run: python3 -E -s -B -W error -m quark_cli check --strict
+
+      - name: Run full stdlib-only unittest suite in isolated mode
+        run: python3 -I -B -W error -m unittest discover -s tests -t . -v

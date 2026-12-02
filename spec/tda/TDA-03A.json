@@ -1,0 +1,109 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-03A",
+  "name": "Official Practitioner Registry (IMLC/NCEES/CPAverify/CBP) & RON e-Apostille Adapter",
+  "generation": "Gen 2",
+  "v2_op": "V2-OP-03",
+  "mq_anchors": [
+    "MQ-04",
+    "MQ-12"
+  ],
+  "reference_build_cost_usd": 2400,
+  "maturity_tier": "Wave 2 / L3-LIVE + L1-Registry",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "registries": [
+      "IMLC (imlcc.org)",
+      "NCEES (ncees.org)",
+      "CPAverify (cpaverify.org)",
+      "State Bar Rosters",
+      "CBP Licensed Brokers"
+    ],
+    "registry_lookup_fee_usd": 0,
+    "ron_notarization_usd_range": [
+      25,
+      75
+    ],
+    "tier_a_retainer_monthly_usd_range": [
+      650,
+      1500
+    ],
+    "tier_a_review_window_minutes": 20,
+    "former_official_cooling_off_statute": "18 U.S.C. \u00a7 207",
+    "mnpi_voice_cutoff_seconds": 1,
+    "non_exclusive_free_refusal_right": true
+  },
+  "official_portals": [
+    {
+      "name": "IMLC Interstate Medical Licensure",
+      "url": "https://www.imlcc.org/",
+      "role": "Multi-State Physician License Verification",
+      "fee_schedule": "$0 lookup"
+    },
+    {
+      "name": "NCEES Engineering Registry",
+      "url": "https://ncees.org/",
+      "role": "Licensed Professional Engineer (PE) Verification",
+      "fee_schedule": "$0 lookup"
+    },
+    {
+      "name": "CPAverify",
+      "url": "https://cpaverify.org/",
+      "role": "Licensed CPA Verification",
+      "fee_schedule": "$0 lookup"
+    },
+    {
+      "name": "Proof (Notarize)",
+      "url": "https://www.proof.com/",
+      "role": "Remote Online Notarization (RON) & e-Apostille",
+      "fee_schedule": "$25-$75/doc"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "registry_and_ron_check": {
+      "min_days": 0,
+      "max_days": 2,
+      "description": "Live registry lookup & RON notarization session"
+    },
+    "tier_a_contracting": {
+      "min_days": 3,
+      "max_days": 7,
+      "description": "Independent B2B non-exclusive Tier-A onboarding"
+    },
+    "imlc_expedited_compact": {
+      "min_days": 15,
+      "max_days": 45,
+      "description": "Multi-state medical compact issuance"
+    }
+  },
+  "hard_interlocks": [
+    "Never impersonate licensed professionals or perform remote video identity/notarization on behalf of third parties.",
+    "Trigger 1-second MNPI keyword cut-off and enforce 18 U.S.C. \u00a7 207 cooling-off period for former public officials.",
+    "Reject expired or non-compact state licenses automatically prior to task dispatch."
+  ],
+  "non_insurable_disclosures": [
+    "Unlicensed professional practice (UPL), MNPI insider trading, or proxy RON impersonation is 100% non-insurable."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-21"
+    ],
+    "v2_op_ring": "Ring 1: Sovereign Entities & Compliance",
+    "wave_gate": "Wave 2",
+    "spec_version": "QXP/1.0",
+    "super_route": "license-anything"
+  }
+}

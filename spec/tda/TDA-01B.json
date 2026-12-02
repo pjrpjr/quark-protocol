@@ -1,0 +1,96 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-01B",
+  "name": "S3A Salvage Liquidation (Ritchie Bros.), Bonded Mold Escrow & Day-0 Soul IP Shield",
+  "generation": "Gen 3",
+  "v2_op": "V2-OP-01",
+  "mq_anchors": [
+    "MQ-01",
+    "MQ-03"
+  ],
+  "reference_build_cost_usd": 2400,
+  "maturity_tier": "Wave 0-3 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "ip_holding_structure": "Non-operating DE/WY IP Holding LLC",
+    "ip_holding_formation_usd_range": [
+      100,
+      110
+    ],
+    "uspto_provisional_111b_usd": {
+      "micro": 65,
+      "small": 130,
+      "large": 325
+    },
+    "copyright_registration_usd_range": [
+      45,
+      65
+    ],
+    "dmca_agent_fee_3yr_usd": 6,
+    "salvage_auction_partner": "Ritchie Bros. (rbauction.com)",
+    "s3a_fertilizer_salvage_mode": true,
+    "kyb_email_policy": "corporate_domain_mx_spf_dkim_required"
+  },
+  "official_portals": [
+    {
+      "name": "Ritchie Bros. Auctioneers",
+      "url": "https://www.rbauction.com/",
+      "role": "Licensed Heavy Industrial Salvage Liquidation",
+      "fee_schedule": "Auction commission schedule"
+    },
+    {
+      "name": "USPTO Assignment Center",
+      "url": "https://assignmentcenter.uspto.gov/",
+      "role": "Day-0 Soul IP Assignment & Recordation",
+      "fee_schedule": "$65-$325 provisional"
+    },
+    {
+      "name": "US Copyright Office",
+      "url": "https://www.copyright.gov/",
+      "role": "Copyright & DMCA Designated Agent Registration",
+      "fee_schedule": "$45-$65 / $6 DMCA"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "uspto_copyright_timestamp": {
+      "min_days": 0,
+      "max_days": 1,
+      "description": "Electronic filing priority timestamp (1-3 mo certificate)"
+    },
+    "s3a_equipment_liquidation": {
+      "min_days": 14,
+      "max_days": 45,
+      "description": "Scheduled Ritchie Bros. salvage auction cycle"
+    }
+  },
+  "hard_interlocks": [
+    "Assign Day-0 core patents, formulas, and master Surface PUF libraries into the debt-free IP Holding LLC before any operating cell takes debt.",
+    "Corporate KYB requires verified domain MX/SPF/DKIM email and true physical address (reject free personal webmail).",
+    "Auction failed cell hardware transparently via Ritchie Bros. and recycle net salvage after clearing \u00a7 18-607 obligations."
+  ],
+  "non_insurable_disclosures": [
+    "Fraudulent conveyance if IP is transferred after insolvency triggers non-insurable clawback."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-34"
+    ],
+    "v2_op_ring": "Ring 1: Sovereign Entities & Compliance",
+    "wave_gate": "Wave 0-3",
+    "spec_version": "QXP/1.0",
+    "super_route": "entity-anything"
+  }
+}

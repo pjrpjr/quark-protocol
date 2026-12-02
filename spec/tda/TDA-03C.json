@@ -1,0 +1,104 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-03C",
+  "name": "M-RCP-35 100% Outcome-Decoupled Blind Review, 5% Golden Traps & CA AB 5 / W-2 EOR Guard",
+  "generation": "Gen 2",
+  "v2_op": "V2-OP-03",
+  "mq_anchors": [
+    "MQ-04",
+    "MQ-12"
+  ],
+  "reference_build_cost_usd": 2100,
+  "maturity_tier": "Wave 2 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "compensation_decoupled_from_pass_reject": true,
+    "reject_pays_100_pct_fee": true,
+    "golden_trap_injection_rate_pct": 5.0,
+    "dual_reviewer_schelling_overlap_pct": 15.0,
+    "blind_workbench_zero_disk_tee": true,
+    "paste_blocking_with_accessibility_allowlist": true,
+    "wave0_1_fulltime_apprentice_payroll_cap_usd": 0,
+    "fixed_shift_teleop_classification": "W-2_third_party_eor_only",
+    "gusto_simple_monthly_usd": 49,
+    "gusto_per_person_monthly_usd": 6,
+    "deel_eor_per_person_monthly_usd": 599,
+    "workers_comp_rate_pct_range": [
+      1.5,
+      6.5
+    ],
+    "labor_statutes": [
+      "DOL FLSA 29 CFR Part 520",
+      "CA AB 5",
+      "PAGA"
+    ]
+  },
+  "official_portals": [
+    {
+      "name": "Gusto Payroll & Benefits",
+      "url": "https://gusto.com/",
+      "role": "Licensed US W-2 Payroll & Workers Comp Filing",
+      "fee_schedule": "$49/mo + $6/person"
+    },
+    {
+      "name": "Deel EOR",
+      "url": "https://www.deel.com/",
+      "role": "Cross-Border Licensed Employer of Record (W-2)",
+      "fee_schedule": "$599/mo + statutory social taxes"
+    },
+    {
+      "name": "DOL Apprenticeship RAPIDS",
+      "url": "https://www.apprenticeship.gov/",
+      "role": "Registered W-2 Craft Apprenticeship Standards",
+      "fee_schedule": "$0 govt fee"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "gusto_employer_setup": {
+      "min_days": 2,
+      "max_days": 5,
+      "description": "Gusto W-2 payroll onboarding"
+    },
+    "state_employer_tax_id": {
+      "min_days": 5,
+      "max_days": 15,
+      "description": "State employer withholding/UI registration"
+    },
+    "dol_rapids_approval": {
+      "min_days": 30,
+      "max_days": 30,
+      "description": "Registered apprenticeship filing review"
+    }
+  },
+  "hard_interlocks": [
+    "Pay Tier-A reviewers 100% of the fixed fee regardless of PASS or REJECT verdict; reject reviewers failing 5% golden traps.",
+    "Fixed-shift 1:4-1:8 teleoperators and apprentices require W-2 Payroll EOR + Workers Comp from Day 1 (zero 1099 contractor misclassification, zero scrap deductions, zero non-competes).",
+    "Maintain Wave 0/1 full-time apprentice payroll strictly at $0 until M11 >= $324k with $28k 90d reserve locked."
+  ],
+  "non_insurable_disclosures": [
+    "CA AB 5 worker-misclassification representative litigation and PAGA statutory wage multipliers/attorney fees are 100% non-insurable (VULN-03).",
+    "Apprenticeship carries a 5-year payback horizon with -$22.5k to -$28k net cash trough over the first 24 months."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-22"
+    ],
+    "v2_op_ring": "Ring 1: Sovereign Entities & Compliance",
+    "wave_gate": "Wave 2",
+    "spec_version": "QXP/1.0",
+    "super_route": "license-anything"
+  }
+}

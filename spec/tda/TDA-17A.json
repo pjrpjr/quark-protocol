@@ -1,0 +1,85 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-17A",
+  "name": "200-300 Unit MOQ-Shattering White-Label Co-Line CIP/SIP & 72h Sensory Screening Adapter",
+  "generation": "Gen 2",
+  "v2_op": "V2-OP-17",
+  "mq_anchors": [
+    "MQ-13",
+    "MQ-14"
+  ],
+  "reference_build_cost_usd": 2500,
+  "maturity_tier": "Wave 2 / L3-LIVE",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "micro_batch_units_range": [
+      200,
+      300
+    ],
+    "sensory_panel_cities_target": 20,
+    "sensory_panel_participants_target": 50,
+    "sensory_elimination_gate_hours": 72,
+    "cip_sip_verification": "HPLC/TOC zero-residue swab",
+    "cip_sip_swab_usd_range": [
+      150,
+      450
+    ],
+    "co_line_standard": "ISO 22716 / cGMP shared mother facility",
+    "food_pharma_chemical_tracers_allowed": false
+  },
+  "official_portals": [
+    {
+      "name": "ISO 22716 / cGMP Co-Line Facilities",
+      "url": "https://www.iso.org/",
+      "role": "Cosmetic/Personal-Care GMP Micro-Batch Co-Manufacturing",
+      "fee_schedule": "Facility slot schedule"
+    },
+    {
+      "name": "Xometry Custom Manufacturing",
+      "url": "https://www.xometry.com/",
+      "role": "On-Demand CNC/Tooling Micro-Batch Fulfillment",
+      "fee_schedule": "$250-$2,500/batch"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "sensory_elimination_gate": {
+      "min_days": 3,
+      "max_days": 3,
+      "description": "72-hour verified sensory screening cutoff"
+    },
+    "cip_sip_line_changeover": {
+      "min_days": 1,
+      "max_days": 3,
+      "description": "CIP/SIP cleaning and HPLC/TOC swab clearance"
+    }
+  },
+  "hard_interlocks": [
+    "Block production start unless CIP/SIP HPLC/TOC swab certificate confirms zero cross-contamination.",
+    "Eliminate failing micro-SKUs at the 72-hour sensory gate; enforce zero residential delivery and prohibit adding chemical-tracer compounds to ingested food or drugs."
+  ],
+  "non_insurable_disclosures": [
+    "Product recall, contamination liability exceeding coverage, and allergen cross-contamination remain non-insurable if CIP/SIP is bypassed."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-28"
+    ],
+    "v2_op_ring": "Ring 5: Cross-Industry Capacity Bus",
+    "wave_gate": "Wave 2",
+    "spec_version": "QXP/1.0",
+    "super_route": "make-anything"
+  }
+}

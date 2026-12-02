@@ -1,0 +1,108 @@
+{
+  "schema_version": "qxp-tda/1.0",
+  "tda_id": "TDA-14A",
+  "name": "Cross-Border Trade & Science Milestone Escrow.com / Bank DACA & DE UCC-1 Priority Adapter",
+  "generation": "Gen 2",
+  "v2_op": "V2-OP-14",
+  "mq_anchors": [
+    "MQ-06"
+  ],
+  "reference_build_cost_usd": 2100,
+  "maturity_tier": "Wave 0-2 / L3-LIVE + L2-TRACK1",
+  "pillar_dependencies": {
+    "v2_op_05_zero_custody": true,
+    "v2_op_09_readonly_hardware": true,
+    "v2_op_14_escrow_lockbox": true,
+    "waivable": false
+  },
+  "static_parameters": {
+    "escrow_fee_pct_range": [
+      0.89,
+      3.25
+    ],
+    "de_ucc1_filing_usd_range": [
+      20,
+      50
+    ],
+    "wave2_daca_setup_usd_range": [
+      1500,
+      3500
+    ],
+    "wave2_daca_monthly_usd_range": [
+      150,
+      350
+    ],
+    "tranche_release_min_hash_sources": [
+      "V2-OP-09",
+      "C2PA",
+      "ISO_17025"
+    ],
+    "pre_release_advance_pct_range": [
+      30,
+      55
+    ],
+    "final_holdback_pct_range": [
+      45,
+      70
+    ],
+    "high_risk_new_buyer_advance_cap_pct": 30,
+    "first_priority_ucc1_conflict_blocks_payout": true
+  },
+  "official_portals": [
+    {
+      "name": "Escrow.com",
+      "url": "https://www.escrow.com/",
+      "role": "Licensed Commercial Milestone Escrow Lockbox",
+      "fee_schedule": "0.89%-3.25% (+$25 wire)"
+    },
+    {
+      "name": "Delaware UCC-1 Portal",
+      "url": "https://corp.delaware.gov/",
+      "role": "First-Priority Lien Search & Filing",
+      "fee_schedule": "$20-$50/filing"
+    }
+  ],
+  "statutory_wait_clocks_days": {
+    "ucc1_search_filing": {
+      "min_days": 0,
+      "max_days": 1,
+      "description": "Immediate UCC-1 search and filing"
+    },
+    "escrow_kyb": {
+      "min_days": 1,
+      "max_days": 3,
+      "description": "Escrow.com buyer/seller verification"
+    },
+    "bank_triparty_daca": {
+      "min_days": 10,
+      "max_days": 21,
+      "description": "Tri-party bank DACA legal review (Wave 2+)"
+    }
+  },
+  "hard_interlocks": [
+    "Never set upfront milestone release to 100%; retain 45%-70% tail until objective hardware/lab verification settles.",
+    "Auto-refund and halt release if UCC-1 search identifies a conflicting senior security interest.",
+    "Every transaction >$1,500 routes via Pay-by-Bank / ACH / Escrow.com with Click-SLA SHA-256 pinning."
+  ],
+  "non_insurable_disclosures": [
+    "Skipping objective V2-OP-14 lockboxes causes supplier escape and buyer non-payment bankruptcy (single-pillar ablation R_0 -> 0.59).",
+    "Senior undisclosed statutory tax liens can prime UCC-1 priority."
+  ],
+  "royalty_split": {
+    "protocol": "M-RCP-07",
+    "maintainer_share_pct": 20,
+    "platform_fund_custody_usd": 0,
+    "settlement_rail": "bank_as_record_fbo_mor_x402_source_split"
+  },
+  "upl_disclaimer": "Informational engineering and statutory-parameter reference only; not legal, tax, customs-broker, accounting, medical, or regulatory advice (UPL guard: licensed Tier-A professionals must perform any regulated sign-off or filing).",
+  "independent_alternative_notice": "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust.",
+  "provenance": {
+    "raf_cores": [
+      "RAF-CORE-26"
+    ],
+    "v2_op_ring": "Ring 4: MGA, Escrow & Enforcement",
+    "wave_gate": "Wave 0-2",
+    "spec_version": "QXP/1.0",
+    "super_route": "escrow-anything"
+  }
+}
