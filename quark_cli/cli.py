@@ -6,9 +6,12 @@ import argparse
 import ast
 import hashlib
 import json
+import math
+import re
 import shutil
 import subprocess
 import sys
+import tomllib
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -27,7 +30,7 @@ EXPECTED_KILLER_SLUGS: tuple[str, ...] = (
     "privacysbom",
 )
 
-EXCLUDED_HYGIENE_DIRS: frozenset[str] = frozenset({".git", "__pycache__", "market_submissions"})
+EXCLUDED_HYGIENE_DIRS: frozenset[str] = frozenset({".git", "__pycache__", "market_submissions", "build", "dist"})
 EXCLUDED_HYGIENE_ROOT_FILES: frozenset[str] = frozenset({"publish_receipts.json"})
 FORBIDDEN_SECRET_FILENAMES: frozenset[str] = frozenset({
     ".env",
@@ -37,6 +40,15 @@ FORBIDDEN_SECRET_FILENAMES: frozenset[str] = frozenset({
     "vault.enc",
     "bootstrap_keys.json",
 })
+
+
+def _is_excluded_hygiene_path(rel: Path) -> bool:
+    """Return True when a repo-relative path belongs to gitignored build/local dirs."""
+    if any(part in EXCLUDED_HYGIENE_DIRS or part.endswith(".egg-info") for part in rel.parts):
+        return True
+    if len(rel.parts) == 1 and rel.name in EXCLUDED_HYGIENE_ROOT_FILES:
+        return True
+    return False
 
 
 def _check_stdlib_only(repo_root: Path, dirs: tuple[str, ...] = ("quark_cli", "killers", "tests")) -> list[str]:
@@ -90,9 +102,7 @@ def _scan_repo_hygiene(repo_root: Path) -> list[dict[str, str]]:
         if not path.is_file():
             continue
         rel = path.relative_to(repo_root)
-        if any(part in EXCLUDED_HYGIENE_DIRS for part in rel.parts):
-            continue
-        if len(rel.parts) == 1 and rel.name in EXCLUDED_HYGIENE_ROOT_FILES:
+        if _is_excluded_hygiene_path(rel):
             continue
         rel_str = rel.as_posix()
         if path.name in FORBIDDEN_SECRET_FILENAMES:
@@ -270,7 +280,8 @@ def _cmd_check(args: argparse.Namespace) -> int:
         failures.append(f"lh100: {len(lh100_res['violations'])} violations")
 
     hygiene_violations = _scan_repo_hygiene(root)
-    stdlib_violations = _check_stdlib_only(root, dirs=("quark_cli", "killers", "tests"))
+    stdlib_dirs: tuple[str, ...] = ("quark_cli", "killers", "tests", "examples") if (root / "examples").is_dir() else ("quark_cli", "killers", "tests")
+    stdlib_violations = _check_stdlib_only(root, dirs=stdlib_dirs)
     hygiene_ok = not hygiene_violations and not stdlib_violations
     results["hygiene"] = {
         "passed": hygiene_ok,
@@ -284,9 +295,40 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
     if strict:
         strict_issues: list[str] = []
-        for req_file in ("LICENSE", "ROYALTY_PROTOCOL.md", "install.sh", ".github/workflows/lh100_pr_gate.yml"):
+        for req_file in (
+            "LICENSE",
+            "ROYALTY_PROTOCOL.md",
+            "install.sh",
+            "pyproject.toml",
+            "server.json",
+            "glama.json",
+            "examples/verify_all_5_killers.py",
+            "benchmarks/BENCHMARK_REPORT.md",
+            ".github/workflows/lh100_pr_gate.yml",
+        ):
             if not (root / req_file).is_file():
                 strict_issues.append(f"Missing required OSS file: {req_file}")
+
+        pyproject_path = root / "pyproject.toml"
+        if pyproject_path.is_file():
+            try:
+                parsed_toml = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+                proj = parsed_toml.get("project", {})
+                if proj.get("name") != "quark-protocol" or proj.get("dependencies") != []:
+                    strict_issues.append("pyproject.toml must declare name='quark-protocol' and dependencies=[]")
+            except (OSError, tomllib.TOMLDecodeError) as exc:
+                strict_issues.append(f"Invalid pyproject.toml: {exc}")
+
+        for meta_json in ("server.json", "glama.json"):
+            meta_path = root / meta_json
+            if meta_path.is_file():
+                try:
+                    loaded_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                    if not isinstance(loaded_meta, dict):
+                        strict_issues.append(f"{meta_json} must be a JSON object")
+                except (OSError, json.JSONDecodeError) as exc:
+                    strict_issues.append(f"Invalid {meta_json}: {exc}")
+
         install_sh = root / "install.sh"
         sh_bin = shutil.which("sh")
         if install_sh.is_file() and sh_bin:
@@ -419,6 +461,57 @@ def _probe_url(url: str, timeout: float) -> dict[str, Any]:
         }
 
 
+def _fetch_json_url(url: str, timeout: float) -> dict[str, Any]:
+    """GET a JSON endpoint bypassing proxy env vars via ProxyHandler({})."""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    req = urllib.request.Request(
+        url,
+        method="GET",
+        headers={
+            "User-Agent": f"quark-cli/{__version__}",
+            "Accept": "application/json, text/plain, */*",
+        },
+    )
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            status = int(getattr(resp, "status", None) or resp.getcode())
+            raw_body = resp.read().decode("utf-8", errors="replace")
+            try:
+                parsed = json.loads(raw_body)
+            except json.JSONDecodeError as exc:
+                return {
+                    "url": url,
+                    "ok": False,
+                    "status_code": status,
+                    "error": f"Invalid JSON response: {exc}",
+                }
+            return {
+                "url": url,
+                "ok": 200 <= status < 300,
+                "status_code": status,
+                "data": parsed,
+                "error": None,
+            }
+    except urllib.error.HTTPError as exc:
+        try:
+            code = int(exc.code)
+        finally:
+            exc.close()
+        return {
+            "url": url,
+            "ok": False,
+            "status_code": code,
+            "error": f"HTTP {code}",
+        }
+    except Exception as exc:
+        return {
+            "url": url,
+            "ok": False,
+            "status_code": None,
+            "error": str(exc),
+        }
+
+
 def _cmd_route(args: argparse.Namespace) -> int:
     root = resolve_repo_root()
     endpoints = load_gateway_endpoints(root)
@@ -436,10 +529,16 @@ def _cmd_route(args: argparse.Namespace) -> int:
         "mcp_url": endpoints["mcp_url"],
         "llms_txt_url": endpoints["llms_txt_url"],
         "crucible_url": endpoints["crucible_url"],
+        "proof_graph_url": endpoints["proof_graph_url"],
+        "proof_graph_api_url": endpoints["proof_graph_api_url"],
+        "protocols_url": endpoints["protocols_url"],
+        "crucible_bounties_url": endpoints["crucible_bounties_url"],
         "handoff_synced": endpoints["handoff_synced"],
         "handoff_source": endpoints["handoff_source"],
         "selected_endpoints": {key: target_map[key] for key in selected},
     }
+    if "v2_op_routes" in endpoints:
+        output["v2_op_routes"] = endpoints["v2_op_routes"]
 
     exit_code = 0
     if args.probe:
@@ -450,6 +549,273 @@ def _cmd_route(args: argparse.Namespace) -> int:
 
     print(json.dumps(output, indent=2))
     return exit_code
+
+
+_UPL_SUMMARY_NOTICE = (
+    "Not legal/tax/broker advice; informational engineering parameters and pre-audit previews only."
+)
+_DEFAULT_INDEPENDENT_NOTICE = (
+    "Independent alternative; not affiliated with or endorsed by Zonos, FOSSA, Castellum.AI, Avalara, or OneTrust."
+)
+
+_CRUCIBLE_KEYWORD_RULES: tuple[tuple[tuple[str, ...], tuple[str, ...], str | None], ...] = (
+    (("zonos", "dutyslice", "de minimis", "deminimis", "landed", "vat", "ddp"), ("TDA-02A", "TDA-19A"), "dutyslice"),
+    (("fossa", "cleansbom", "sbom", "spdx", "cyclonedx", "license", "agpl", "copyleft"), ("TDA-03C", "TDA-01B", "TDA-14B"), "cleansbom"),
+    (("castellum", "clearscreen", "ofac", "sanctions", "lei", "vlei", "kyb", "aml", "tin", "fcra"), ("TDA-04A", "TDA-01A"), "clearscreen"),
+    (("avalara", "tariffguard", "hts", "tariff", "eruling", "customs", "drawback", "origin"), ("TDA-02A", "TDA-08C", "TDA-19A"), "tariffguard"),
+    (("onetrust", "privacysbom", "privacy", "hipaa", "gdpr", "pii", "phi", "pci"), ("TDA-12C", "TDA-04A", "TDA-16A"), "privacysbom"),
+    (("treasury", "tbill", "t-bill", "factoring", "credit", "sweep"), ("TDA-07A", "TDA-07B", "TDA-05A"), None),
+    (("tax", "sbir", "cbam", "irs", "6418", "r&d"), ("TDA-08B", "TDA-08C", "TDA-06C"), None),
+    (("escrow", "daca", "ucc", "lockbox", "bounty", "crucible"), ("TDA-14A", "TDA-14B"), None),
+    (("insur", "mga", "coi", "surety", "quarantine", "reserve"), ("TDA-13A", "TDA-15C"), None),
+    (("hardware", "lab", "plc", "sensor", "instrument", "enf", "z-prime"), ("TDA-09A", "TDA-09B", "TDA-10A"), None),
+    (("manufactur", "cgmp", "cloud lab", "mpw", "rfq", "moq"), ("TDA-17A", "TDA-17B", "TDA-17C"), None),
+    (("ship", "freight", "lcl", "nvocc", "lithium", "battery", "logistics"), ("TDA-19A", "TDA-16A"), None),
+    (("review", "legal", "lawyer", "cpa", "broker", "notary", "apostille"), ("TDA-03A", "TDA-03C", "TDA-16A"), None),
+    (("payment", "fbo", "mor", "stripe", "paddle", "clearing", "royalty", "split"), ("TDA-05A", "TDA-05B", "TDA-06A", "TDA-06B", "TDA-06C"), None),
+    (("witness", "c2pa", "oracle", "inspection", "canary"), ("TDA-10B", "TDA-10A"), None),
+    (("entity", "llc", "formation", "incorporat", "compliance"), ("TDA-01A", "TDA-01B", "TDA-01C"), None),
+)
+
+
+def _cmd_proof_graph(args: argparse.Namespace) -> int:
+    root = resolve_repo_root()
+    endpoints = load_gateway_endpoints(root)
+    base_url = endpoints["gateway_base_url"]
+    api_url = endpoints["proof_graph_api_url"]
+
+    payload: dict[str, Any] = {
+        "title": "Quark-Protocol Reality Proof Graph (Outcome-Trust Ledger)",
+        "protocol": endpoints["protocol"],
+        "mode": "live" if args.live else "offline_spec",
+        "endpoints": {
+            "html_url": endpoints["proof_graph_url"],
+            "api_url": api_url,
+            "verify_url_template": f"{base_url}/v1/proof-graph/verify?sha256=<64-hex>",
+        },
+        "explanation": (
+            "Reality Proof Graph records cryptographically verifiable outcome-trust events "
+            "across physical hardware signing, field witnessing, licensed blind review, and "
+            "objective-receipt escrow rather than relying on uptime or ping latency alone."
+        ),
+        "comparison_vs_latency_directories": {
+            "latency_only_directories": "Measure HTTP reachability and response timing without verifying compliance or physical settlement outcomes.",
+            "reality_proof_graph": "Links deterministic SHA-256 receipts to V2-OP-09 read-only hardware binary hashes, V2-OP-10 C2PA field witnesses, M-RCP-35 Tier-A golden traps, and V2-OP-14 escrow lockbox triggers.",
+        },
+        "verification_sources": [
+            "V2-OP-09: Read-only ATECC608B/TPM instrument binary SHA-256 + mains ENF phase correlation (0 PLC writeback)",
+            "V2-OP-10: Phone-as-Oracle hardware C2PA field witness manifests (faces/plates blurred)",
+            "M-RCP-35: Outcome-decoupled Tier-A blind review verdicts with 5% golden-trap calibration",
+            "V2-OP-14: Objective-receipt Escrow.com / bank DACA release attestation",
+            "LH-100: Pure-static TDA schema and anti-second-gen-glue SHA-256 verification",
+        ],
+        "invariants": {
+            "platform_custody_usd": 0.0,
+            "hardware_writeback": 0,
+            "golden_trap_rate_pct": 5,
+            "blind_overlap_pct": 15,
+        },
+        "upl_disclaimer": _UPL_SUMMARY_NOTICE,
+        "independent_alternative_notice": _DEFAULT_INDEPENDENT_NOTICE,
+    }
+
+    exit_code = 0
+    if args.live:
+        live_res = _fetch_json_url(api_url, float(args.timeout))
+        payload["live_fetch"] = live_res
+        if not live_res["ok"]:
+            exit_code = 1
+
+    print(json.dumps(payload, indent=2))
+    return exit_code
+
+
+def _cmd_protocols(args: argparse.Namespace) -> int:
+    root = resolve_repo_root()
+    endpoints = load_gateway_endpoints(root)
+    base_url = endpoints["gateway_base_url"]
+    leaderboard_url = f"{base_url}/v1/protocols/royalty/leaderboard"
+    tickets_url = f"{base_url}/v1/protocols/tier-a/tickets"
+    witnesses_url = f"{base_url}/v1/protocols/phone-oracle/witnesses"
+
+    payload: dict[str, Any] = {
+        "title": "Quark-Protocol Open Trust & Settlement Protocols",
+        "protocol": endpoints["protocol"],
+        "mode": "live" if args.live else "offline_spec",
+        "endpoints": {
+            "html_url": endpoints["protocols_url"],
+            "royalty_leaderboard_url": leaderboard_url,
+            "tier_a_tickets_url": tickets_url,
+            "phone_oracle_witnesses_url": witnesses_url,
+        },
+        "protocols": {
+            "M-RCP-07": {
+                "name": "20% Maintainer Source-Split Royalty Protocol",
+                "tda_anchor": "TDA-06C",
+                "maintainer_share_pct": 20,
+                "platform_custody_usd": 0.0,
+                "settlement_rail": "bank_as_record_fbo_mor_x402_source_split",
+                "tax_compliance": [
+                    "IRS IRIS Form 1042-S / W-8BEN-E (30% statutory withholding if missing)",
+                    "45-day IRS IRIS Transmitter Control Code (TCC) lead time; IRS FIRE retired & banned",
+                ],
+                "spec_doc": "ROYALTY_PROTOCOL.md",
+            },
+            "M-RCP-35": {
+                "name": "Tier-A Outcome-Decoupled Blind Review Protocol",
+                "v2_op": "V2-OP-03",
+                "tda_anchors": ["TDA-03A", "TDA-03C"],
+                "outcome_decoupling": "Fixed review fee paid 100% identically on APPROVE, REJECT, or NEEDS_INFO; contingent approval fees prohibited",
+                "golden_trap_rate_pct": 5,
+                "blind_overlap_pct": 15,
+                "right_to_decline": "100% unconditional free refusal (DECLINED_NO_PENALTY); CA AB 5 / W-2 EOR guard for fixed-shift teleop/apprentices",
+                "spec_doc": "docs/TIER_A_BLIND_REVIEW_PROTOCOL.md",
+            },
+            "V2-OP-10": {
+                "name": "Phone-as-Oracle Hardware C2PA Witnessing",
+                "tda_anchor": "TDA-10B",
+                "payout_range_usd": [5, 50],
+                "canary_probe_usd": 1,
+                "mystery_audit_usd": 50,
+                "platform_custody_usd": 0.0,
+                "constraints": [
+                    "Hardware-backed C2PA signature + 15s randomized challenge + ENF phase correlation",
+                    "Mandatory on-device bystander face and vehicle plate blurring",
+                    "0.1s rejection on 1-bit signature break; zero OTP/SIM resale or proxy KYC",
+                ],
+                "spec_doc": "docs/PHONE_AS_ORACLE_C2PA_SPEC.md",
+            },
+        },
+        "upl_disclaimer": _UPL_SUMMARY_NOTICE,
+        "independent_alternative_notice": _DEFAULT_INDEPENDENT_NOTICE,
+    }
+
+    exit_code = 0
+    if args.live:
+        lb_res = _fetch_json_url(leaderboard_url, float(args.timeout))
+        tickets_res = _fetch_json_url(tickets_url, float(args.timeout))
+        payload["live_fetch"] = {
+            "royalty_leaderboard": lb_res,
+            "tier_a_tickets": tickets_res,
+        }
+        if not (lb_res["ok"] and tickets_res["ok"]):
+            exit_code = 1
+
+    print(json.dumps(payload, indent=2))
+    return exit_code
+
+
+def _cmd_crucible_preview(args: argparse.Namespace) -> int:
+    root = resolve_repo_root()
+    saas_name = str(args.saas_name).strip()
+    if not saas_name:
+        print(json.dumps({"error": "saas_name must be non-empty"}), file=sys.stderr)
+        return 1
+
+    monthly_usd = float(args.monthly_usd)
+    if math.isnan(monthly_usd) or math.isinf(monthly_usd) or monthly_usd <= 0:
+        print(json.dumps({"error": "--monthly-usd must be a positive finite number"}), file=sys.stderr)
+        return 1
+
+    category = str(args.category or "general").strip()
+    query_blob = f"{saas_name} {category}".lower()
+    query_tokens = {tok for tok in re.findall(r"[a-z0-9]+", query_blob) if len(tok) >= 2}
+
+    tda_scores: dict[str, int] = {}
+    matched_killers: list[str] = []
+    for keywords, tda_ids, killer_slug in _CRUCIBLE_KEYWORD_RULES:
+        if any(kw in query_blob for kw in keywords):
+            for idx, tid in enumerate(tda_ids):
+                tda_scores[tid] = tda_scores.get(tid, 0) + (20 - idx * 3)
+            if killer_slug and killer_slug not in matched_killers:
+                matched_killers.append(killer_slug)
+
+    tda_dir = root / "spec" / "tda"
+    candidates: list[tuple[int, str, dict[str, Any]]] = []
+    for tda_path in sorted(tda_dir.glob("TDA-*.json")):
+        obj = json.loads(tda_path.read_text(encoding="utf-8"))
+        tid = str(obj["tda_id"])
+        score = tda_scores.get(tid, 0)
+        haystack = " ".join([
+            tid.lower(),
+            str(obj.get("name", "")).lower(),
+            str(obj.get("v2_op", "")).lower(),
+            str(obj.get("provenance", {}).get("super_route", "")).lower(),
+        ])
+        for tok in query_tokens:
+            if tok in haystack:
+                score += 4
+        candidates.append((score, tid, obj))
+
+    # Deterministic fallback defaults when a generic SaaS name has zero direct matches.
+    if all(score == 0 for score, _, _ in candidates):
+        defaults = {"TDA-14B": 15, "TDA-05B": 10, "TDA-06A": 8}
+        candidates = [(defaults.get(tid, 0), tid, obj) for _, tid, obj in candidates]
+
+    candidates.sort(key=lambda item: (-item[0], item[1]))
+    top_candidates = [
+        {
+            "tda_id": tid,
+            "name": obj["name"],
+            "generation": obj["generation"],
+            "v2_op": obj["v2_op"],
+            "super_route": obj.get("provenance", {}).get("super_route", ""),
+            "reference_build_cost_usd": obj["reference_build_cost_usd"],
+            "match_score": score,
+        }
+        for score, tid, obj in candidates[:3]
+    ]
+
+    crucible_price_usd = 49.0
+    annual_usd = round(monthly_usd * 12.0, 2)
+    monthly_ratio = round(monthly_usd / crucible_price_usd, 2)
+    annual_ratio = round(annual_usd / crucible_price_usd, 2)
+    pct_of_annual = round((crucible_price_usd / annual_usd) * 100.0, 2)
+    year1_savings = round(max(0.0, annual_usd - crucible_price_usd), 2)
+    payback_months = round(crucible_price_usd / monthly_usd, 2)
+
+    endpoints = load_gateway_endpoints(root)
+    offline_killers = [
+        {
+            "slug": slug,
+            "offline_price_usd": 0.0,
+            "cli_command": f"quark kill {slug} killers/{slug}/sample_input.json --pretty",
+        }
+        for slug in matched_killers
+    ]
+
+    core = {
+        "preview_type": "clean_room_static_crucible_preview",
+        "saas_name": saas_name,
+        "category": category,
+        "payment_status": "LOCAL_PREVIEW_ONLY",
+        "platform_custody_usd": 0.0,
+        "incumbent_pricing": {
+            "monthly_usd": round(monthly_usd, 2),
+            "annual_usd": annual_usd,
+        },
+        "crucible_economics": {
+            "live_crucible_price_usd": crucible_price_usd,
+            "live_crucible_url": endpoints["crucible_url"],
+            "monthly_to_crucible_ratio_x": monthly_ratio,
+            "annual_to_crucible_ratio_x": annual_ratio,
+            "crucible_pct_of_annual_spend": pct_of_annual,
+            "estimated_year1_savings_vs_crucible_usd": year1_savings,
+            "payback_months_at_49_crucible": payback_months,
+        },
+        "candidate_tdas": top_candidates,
+        "matching_offline_killers": offline_killers,
+        "upl_disclaimer": _UPL_SUMMARY_NOTICE,
+        "independent_alternative_notice": f"Independent alternative; not affiliated with or endorsed by {saas_name}.",
+    }
+    canonical = json.dumps(core, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    core["sha256_receipt"] = hashlib.sha256(canonical).hexdigest()
+
+    if args.pretty:
+        print(json.dumps(core, indent=2, sort_keys=True))
+    else:
+        print(json.dumps(core, separators=(",", ":"), sort_keys=True))
+    return 0
 
 
 def _cmd_mcp(args: argparse.Namespace) -> int:
@@ -498,6 +864,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_route.add_argument("--timeout", type=float, default=8.0, help="HTTP probe timeout in seconds.")
     p_route.add_argument("--json", action="store_true", help="Emit JSON output (default).")
     p_route.set_defaults(func=_cmd_route)
+
+    p_pg = subparsers.add_parser("proof-graph", help="Explain Reality Proof Graph or fetch live /v1/proof-graph.")
+    p_pg.add_argument("--live", action="store_true", help="Fetch live /v1/proof-graph via ProxyHandler({}).")
+    p_pg.add_argument("--timeout", type=float, default=8.0, help="HTTP timeout in seconds for --live.")
+    p_pg.add_argument("--json", action="store_true", help="Emit JSON output (default).")
+    p_pg.set_defaults(func=_cmd_proof_graph)
+
+    p_proto = subparsers.add_parser(
+        "protocols",
+        help="Summarize M-RCP-07, M-RCP-35, and V2-OP-10 or fetch live protocol telemetry.",
+    )
+    p_proto.add_argument("--live", action="store_true", help="Fetch live royalty leaderboard & Tier-A tickets.")
+    p_proto.add_argument("--timeout", type=float, default=8.0, help="HTTP timeout in seconds for --live.")
+    p_proto.add_argument("--json", action="store_true", help="Emit JSON output (default).")
+    p_proto.set_defaults(func=_cmd_protocols)
+
+    p_cp = subparsers.add_parser(
+        "crucible-preview",
+        help="Local clean-room static TDA candidate preview & cost compression vs $49 live crucible.",
+    )
+    p_cp.add_argument("saas_name", help="Incumbent SaaS product name (e.g. Zonos, FOSSA, Avalara).")
+    p_cp.add_argument("--monthly-usd", type=float, required=True, help="Current incumbent monthly spend in USD (>0).")
+    p_cp.add_argument("--category", default="general", help="Optional compliance/trade category hint.")
+    p_cp.add_argument("--pretty", action="store_true", help="Pretty-print JSON output.")
+    p_cp.set_defaults(func=_cmd_crucible_preview)
 
     p_mcp = subparsers.add_parser("mcp", help="Start stdio JSON-RPC 2.0 MCP server.")
     p_mcp.set_defaults(func=_cmd_mcp)

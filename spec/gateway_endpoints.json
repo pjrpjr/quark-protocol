@@ -5,8 +5,95 @@
   "mcp_url": "https://raf.fastmesh.dev/mcp",
   "llms_txt_url": "https://raf.fastmesh.dev/llms.txt",
   "crucible_url": "https://raf.fastmesh.dev/crucible",
+  "crucible_bounties_api": "https://raf.fastmesh.dev/v1/crucible/bounties",
+  "proof_graph_html": "https://raf.fastmesh.dev/proof-graph",
+  "proof_graph_api": "https://raf.fastmesh.dev/v1/proof-graph",
+  "proof_graph_verify": "https://raf.fastmesh.dev/v1/proof-graph/verify?sha256={sha256}",
+  "protocols_html": "https://raf.fastmesh.dev/protocols",
+  "protocols_royalty_leaderboard": "https://raf.fastmesh.dev/v1/protocols/royalty/leaderboard",
+  "protocols_tier_a_tickets": "https://raf.fastmesh.dev/v1/protocols/tier-a/tickets",
+  "protocols_phone_oracle_witnesses": "https://raf.fastmesh.dev/v1/protocols/phone-oracle/witnesses",
+  "health_json": "https://raf.fastmesh.dev/health",
   "well_known_mcp_url": "https://raf.fastmesh.dev/.well-known/mcp.json",
   "agent_card_url": "https://raf.fastmesh.dev/.well-known/agent-card.json",
+  "raf_op_template": "https://raf.fastmesh.dev/v1/raf/{op}",
+  "tda_template": "https://raf.fastmesh.dev/v1/tda/{tda_id}",
+  "mcp_tools_count": 25,
+  "v2_op_routes": {
+    "V2-OP-01": {
+      "slug": "entity-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/entity-anything"
+    },
+    "V2-OP-02": {
+      "slug": "sovereign-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/sovereign-anything"
+    },
+    "V2-OP-03": {
+      "slug": "license-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/license-anything"
+    },
+    "V2-OP-04": {
+      "slug": "firewall-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/firewall-anything"
+    },
+    "V2-OP-05": {
+      "slug": "fbo-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/fbo-anything"
+    },
+    "V2-OP-06": {
+      "slug": "split-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/split-anything"
+    },
+    "V2-OP-07": {
+      "slug": "treasury-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/treasury-anything"
+    },
+    "V2-OP-08": {
+      "slug": "taxcredit-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/taxcredit-anything"
+    },
+    "V2-OP-09": {
+      "slug": "oracle-hw-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/oracle-hw-anything"
+    },
+    "V2-OP-10": {
+      "slug": "witness-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/witness-anything"
+    },
+    "V2-OP-12": {
+      "slug": "fingerprint-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/fingerprint-anything"
+    },
+    "V2-OP-13": {
+      "slug": "insure-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/insure-anything"
+    },
+    "V2-OP-14": {
+      "slug": "escrow-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/escrow-anything"
+    },
+    "V2-OP-15": {
+      "slug": "quarantine-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/quarantine-anything"
+    },
+    "V2-OP-16": {
+      "slug": "enforce-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/enforce-anything"
+    },
+    "V2-OP-17": {
+      "slug": "make-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/make-anything"
+    },
+    "V2-OP-19": {
+      "slug": "ship-anything",
+      "url": "https://raf.fastmesh.dev/v1/raf/ship-anything"
+    }
+  },
+  "auxiliary_routes": {
+    "survive-anything": "https://raf.fastmesh.dev/v1/raf/survive-anything",
+    "deglue-anything": "https://raf.fastmesh.dev/v1/raf/deglue-anything",
+    "crucible-bounty": "https://raf.fastmesh.dev/v1/raf/crucible-bounty"
+  },
   "handoff_synced": true,
   "handoff_source": "raf36-public-handoff/2.0"
 }

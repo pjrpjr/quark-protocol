@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quark-protocol"
+version = "1.0.0"
+description = "Apache-2.0 QXP/1.0 protocol: 30 static TDAs, 5 offline compliance & trade SaaS killers, pure-stdlib CLI/MCP server, and LH-100 constitutional PR gate. Not legal/tax/broker advice; independent alternative."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = []
+authors = [
+  { name = "Quark-Protocol Contributors" },
+]
+keywords = [
+  "mcp",
+  "qxp",
+  "compliance",
+  "customs",
+  "sbom",
+  "sanctions",
+  "privacy",
+  "stdlib-only",
+  "lh-100",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Office/Business :: Financial",
+]
+
+[project.urls]
+Homepage = "https://raf.fastmesh.dev"
+Repository = "https://github.com/pjrpjr/quark-protocol"
+Documentation = "https://github.com/pjrpjr/quark-protocol/blob/main/docs/QXP_V1_SPEC.md"
+Issues = "https://github.com/pjrpjr/quark-protocol/issues"
+
+[project.scripts]
+quark = "quark_cli.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quark_cli*", "killers*", "spec*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"*" = [
+  "spec/**/*.json",
+  "killers/**/sample_input.json",
+  "killers/**/README.md",
+]
+spec = ["*.json", "tda/*.json"]
+killers = ["*/sample_input.json", "*/README.md"]

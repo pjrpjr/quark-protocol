@@ -1,4 +1,4 @@
-# Quark-Protocol (`QXP/1.0`)
+# Quark-Protocol (`QXP/1.0` · `v1.0.0`)
 
 **Apache-2.0 Open Protocol, 30 Pure-Static Task/Domain Adapters, 5 Free Offline Compliance & Trade SaaS Killers, Pure-Stdlib CLI/MCP Server & `LH-100` Constitutional CI Gate.**
 
@@ -10,7 +10,7 @@
 
 ## Kill Your $500/mo Compliance & Trade SaaS Bill
 
-All 5 offline verifiers in [`killers/`](killers/) run **100% locally** on **Python 3.12+ standard library only** (zero API keys, zero network calls, zero third-party dependencies, deterministic `SHA-256` verification receipts). When you need live government/carrier feeds, hardware-attested receipts, or zero-custody escrow clearing, upgrade via `--upgrade-live` to the Sovereign Live Gateway.
+All 5 offline verifiers in [`killers/`](killers/) run **100% locally** on **Python 3.12+ standard library only** (zero API keys, zero network calls, zero third-party runtime dependencies, deterministic `SHA-256` verification receipts, `~9.6 ms` combined runtime across all 5 sample payloads — see [`benchmarks/BENCHMARK_REPORT.md`](benchmarks/BENCHMARK_REPORT.md)). When you need live government/carrier feeds, hardware-attested receipts, or zero-custody escrow clearing, upgrade via `--upgrade-live` to the Sovereign Live Gateway.
 
 | Incumbent SaaS Category | Public 2026 Incumbent Pricing (Verified / Market) | `$0` Apache-2.0 Offline CLI (`quark kill ...`) | Sovereign Live Gateway (`/mcp`, `/llms.txt`, `$49 /crucible`) |
 | :--- | :--- | :--- | :--- |
@@ -24,24 +24,25 @@ All 5 offline verifiers in [`killers/`](killers/) run **100% locally** on **Pyth
 
 ---
 
-## 1-Line Install & Quickstart
+## 1-Line Install & Quickstart (`v1.0.0`)
 
-Requires **Python 3.12+** (zero `pip install`, zero external packages):
+Requires **Python 3.12+** (pure stdlib; `dependencies = []` in [`pyproject.toml`](pyproject.toml)):
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/pjrpjr/quark-protocol/main/install.sh | sh
 ```
 
-Or run directly from a cloned checkout:
+Or run directly from a cloned checkout (or install editable/wheel via `pip install .`):
 
 ```sh
 git clone https://github.com/pjrpjr/quark-protocol.git
 cd quark-protocol
 
-# Health check & constitutional verification
+# Health check, constitutional verification & 5-killer benchmark harness
 python3 -E -s -B -W error -m quark_cli doctor
 python3 -E -s -B -W error -m quark_cli lh100 spec/tda/
 python3 -E -s -B -W error -m quark_cli check --strict
+python3 -E -s -B -W error examples/verify_all_5_killers.py
 
 # Run all 5 offline compliance & trade SaaS killers
 python3 -E -s -B -W error -m quark_cli kill dutyslice killers/dutyslice/sample_input.json --pretty
@@ -53,20 +54,30 @@ python3 -E -s -B -W error -m quark_cli kill privacysbom killers/privacysbom/samp
 # Append --upgrade-live on any killer to attach Sovereign Live Gateway & $49 Crucible routes
 python3 -E -s -B -W error -m quark_cli kill dutyslice killers/dutyslice/sample_input.json --upgrade-live --pretty
 
-# Inspect gateway routes or start stdio MCP JSON-RPC 2.0 server
+# Preview cost compression & TDA candidates for any incumbent SaaS (local, zero custody)
+python3 -E -s -B -W error -m quark_cli crucible-preview Zonos --monthly-usd 500 --category customs --pretty
+
+# Inspect Proof Graph outcome-trust architecture, Open Protocols & gateway routes (--live fetches live JSON)
+python3 -E -s -B -W error -m quark_cli proof-graph
+python3 -E -s -B -W error -m quark_cli protocols
 python3 -E -s -B -W error -m quark_cli route
 python3 -E -s -B -W error -m quark_cli mcp
 ```
 
 ---
 
-## Sovereign Live Gateway & Public `$49` SaaS Slaughter Crucible
+## Benchmarks & Sovereign Live Gateway (`/proof-graph`, `/protocols`, `$49 /crucible`)
+
+- **Local Benchmark & Pricing Report**: [`benchmarks/BENCHMARK_REPORT.md`](benchmarks/BENCHMARK_REPORT.md) (`~9.6 ms` combined latency across all 5 killers, `294 ms` full `LH-100` scan across 30 static TDAs, `0` raw PII echoed).
+- **MCP Registry & Discovery Descriptors**: [`server.json`](server.json) & [`glama.json`](glama.json).
 
 Configured via [`spec/gateway_endpoints.json`](spec/gateway_endpoints.json) and overridable with `QUARK_GATEWAY_URL`, `QUARK_MCP_URL`, or `QUARK_CRUCIBLE_URL`:
 
 - **Live MCP Endpoint**: `https://raf.fastmesh.dev/mcp`
 - **Agent Discovery (`llms.txt`)**: `https://raf.fastmesh.dev/llms.txt`
-- **SaaS Slaughter Bounty Crucible (`$49`)**: `https://raf.fastmesh.dev/crucible`
+- **SaaS Slaughter Bounty Crucible (`$49`)**: `https://raf.fastmesh.dev/crucible` (API: `/v1/crucible/bounties`)
+- **Reality Proof Graph Explorer**: `https://raf.fastmesh.dev/proof-graph` (JSON: `https://raf.fastmesh.dev/v1/proof-graph`)
+- **Open Protocols Console (`M-RCP-07`, `M-RCP-35`, `V2-OP-10`)**: `https://raf.fastmesh.dev/protocols`
 
 ---
 

@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -21,7 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-EXCLUDED_DIR_NAMES = frozenset({".git", "__pycache__", "market_submissions"})
+EXCLUDED_DIR_NAMES = frozenset({".git", "__pycache__", "market_submissions", "build", "dist"})
 EXCLUDED_ROOT_FILES = frozenset({"publish_receipts.json"})
 
 FORBIDDEN_SECRET_FILENAMES = frozenset({
@@ -145,7 +146,7 @@ def _iter_scanned_repo_files() -> list[Path]:
         if not path.is_file():
             continue
         rel = path.relative_to(REPO_ROOT)
-        if any(part in EXCLUDED_DIR_NAMES for part in rel.parts):
+        if any(part in EXCLUDED_DIR_NAMES or part.endswith(".egg-info") for part in rel.parts):
             continue
         if len(rel.parts) == 1 and rel.name in EXCLUDED_ROOT_FILES:
             continue
@@ -206,7 +207,7 @@ class TestOssHygiene(unittest.TestCase):
         allowed_modules = set(sys.stdlib_module_names) | set(sys.builtin_module_names) | local_packages
         violations: list[str] = []
 
-        for pkg_dir_name in ("killers", "quark_cli", "tests"):
+        for pkg_dir_name in ("killers", "quark_cli", "tests", "examples"):
             pkg_dir = REPO_ROOT / pkg_dir_name
             self.assertTrue(pkg_dir.is_dir(), f"Missing required Python directory: {pkg_dir_name}/")
             for py_file in sorted(pkg_dir.rglob("*.py")):
@@ -381,6 +382,46 @@ class TestOssHygiene(unittest.TestCase):
             check=False,
         )
         self.assertEqual(sh_check.returncode, 0, f"sh -n install.sh failed:\n{sh_check.stderr}")
+
+    def test_pyproject_server_glama_examples_and_benchmarks(self) -> None:
+        pyproject_path = REPO_ROOT / "pyproject.toml"
+        self.assertTrue(pyproject_path.is_file(), "Missing pyproject.toml")
+        pyproject = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+        project = pyproject["project"]
+        self.assertEqual(project["name"], "quark-protocol")
+        self.assertEqual(project["version"], "1.0.0")
+        self.assertEqual(project["license"], "Apache-2.0")
+        self.assertEqual(project["requires-python"], ">=3.12")
+        self.assertEqual(project["dependencies"], [])
+        self.assertEqual(project["scripts"]["quark"], "quark_cli.cli:main")
+        pkg_data = pyproject["tool"]["setuptools"]["package-data"]["*"]
+        self.assertIn("spec/**/*.json", pkg_data)
+        self.assertIn("killers/**/sample_input.json", pkg_data)
+
+        server_path = REPO_ROOT / "server.json"
+        self.assertTrue(server_path.is_file(), "Missing server.json")
+        server_meta = json.loads(server_path.read_text(encoding="utf-8"))
+        self.assertTrue(server_meta["$schema"].startswith("https://static.modelcontextprotocol.io/"))
+        self.assertEqual(server_meta["version"], "1.0.0")
+        self.assertEqual(server_meta["packages"][0]["identifier"], "quark-protocol")
+        self.assertEqual(server_meta["remotes"][0]["url"], "https://raf.fastmesh.dev/mcp")
+        self.assertIn("Not legal/tax/broker advice", server_meta["description"])
+        self.assertIn("independent", server_meta["description"].lower())
+
+        glama_path = REPO_ROOT / "glama.json"
+        self.assertTrue(glama_path.is_file(), "Missing glama.json")
+        glama_meta = json.loads(glama_path.read_text(encoding="utf-8"))
+        self.assertEqual(glama_meta["$schema"], "https://glama.ai/mcp/schemas/server.json")
+        self.assertIn("pjrpjr", glama_meta["maintainers"])
+
+        benchmark_path = REPO_ROOT / "benchmarks" / "BENCHMARK_REPORT.md"
+        self.assertTrue(benchmark_path.is_file(), "Missing benchmarks/BENCHMARK_REPORT.md")
+        bench_text = benchmark_path.read_text(encoding="utf-8")
+        self.assertIn("Not legal/tax/broker advice", bench_text)
+        self.assertIn("Independent alternative; not affiliated with or endorsed by", bench_text)
+
+        verify_script = REPO_ROOT / "examples" / "verify_all_5_killers.py"
+        self.assertTrue(verify_script.is_file(), "Missing examples/verify_all_5_killers.py")
 
 
 if __name__ == "__main__":

@@ -65,6 +65,29 @@ def load_gateway_endpoints(repo_root: Path | str | None = None) -> dict[str, Any
     else:
         crucible_url = str(spec_data.get("crucible_url", "")).strip() or f"{base_url}/crucible"
 
+    if env_gateway:
+        proof_graph_url = f"{base_url}/proof-graph"
+        proof_graph_api_url = f"{base_url}/v1/proof-graph"
+        protocols_url = f"{base_url}/protocols"
+        crucible_bounties_url = f"{base_url}/v1/crucible/bounties"
+    else:
+        proof_graph_url = (
+            str(spec_data.get("proof_graph_url") or spec_data.get("proof_graph_html") or "").strip()
+            or f"{base_url}/proof-graph"
+        )
+        proof_graph_api_url = (
+            str(spec_data.get("proof_graph_api_url") or spec_data.get("proof_graph_api") or "").strip()
+            or f"{base_url}/v1/proof-graph"
+        )
+        protocols_url = (
+            str(spec_data.get("protocols_url") or spec_data.get("protocols_html") or "").strip()
+            or f"{base_url}/protocols"
+        )
+        crucible_bounties_url = (
+            str(spec_data.get("crucible_bounties_url") or spec_data.get("crucible_bounties_api") or "").strip()
+            or f"{base_url}/v1/crucible/bounties"
+        )
+
     if env_gateway or env_mcp or env_llms or env_crucible:
         source = "env_override"
     elif spec_data:
@@ -72,16 +95,23 @@ def load_gateway_endpoints(repo_root: Path | str | None = None) -> dict[str, Any
     else:
         source = "default_fallback_overridable_via_QUARK_GATEWAY_URL"
 
-    return {
+    result: dict[str, Any] = {
         "protocol": str(spec_data.get("protocol") or "QXP/1.0"),
         "repo_url": str(spec_data.get("repo_url") or DEFAULT_REPO_URL),
         "gateway_base_url": base_url,
         "mcp_url": mcp_url,
         "llms_txt_url": llms_txt_url,
         "crucible_url": crucible_url,
+        "proof_graph_url": proof_graph_url,
+        "proof_graph_api_url": proof_graph_api_url,
+        "protocols_url": protocols_url,
+        "crucible_bounties_url": crucible_bounties_url,
         "handoff_synced": bool(spec_data.get("handoff_synced", False)),
         "handoff_source": source,
     }
+    if isinstance(spec_data.get("v2_op_routes"), dict):
+        result["v2_op_routes"] = dict(spec_data["v2_op_routes"])
+    return result
 
 
 def load_spec_json(filename: str, repo_root: Path | str | None = None) -> dict[str, Any]:

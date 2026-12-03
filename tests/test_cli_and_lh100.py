@@ -75,7 +75,31 @@ def _parse_content_length_stream(raw: bytes) -> list[dict[str, object]]:
 
 class _GatewayTestHandler(http.server.BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
-        body = json.dumps({"ok": True, "path": self.path}).encode("utf-8")
+        if self.path == "/v1/proof-graph":
+            payload: dict[str, object] = {
+                "ok": True,
+                "path": self.path,
+                "events_count": 3,
+                "verified_events_count": 3,
+            }
+        elif self.path == "/v1/protocols/royalty/leaderboard":
+            payload = {
+                "ok": True,
+                "path": self.path,
+                "royalty_pct": 20,
+                "platform_custody_usd": 0.0,
+                "leaderboard": [],
+            }
+        elif self.path == "/v1/protocols/tier-a/tickets":
+            payload = {
+                "ok": True,
+                "path": self.path,
+                "golden_trap_rate_pct": 5,
+                "tickets": [],
+            }
+        else:
+            payload = {"ok": True, "path": self.path}
+        body = json.dumps(payload).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
@@ -259,6 +283,12 @@ class TestCliAndLh100(unittest.TestCase):
         route_data = json.loads(proc_offline.stdout)
         self.assertEqual(route_data["protocol"], "QXP/1.0")
         self.assertTrue(route_data["gateway_base_url"].startswith("https://"))
+        self.assertTrue(route_data["handoff_synced"])
+        self.assertTrue(route_data["proof_graph_url"].endswith("/proof-graph"))
+        self.assertTrue(route_data["proof_graph_api_url"].endswith("/v1/proof-graph"))
+        self.assertTrue(route_data["protocols_url"].endswith("/protocols"))
+        self.assertTrue(route_data["crucible_bounties_url"].endswith("/v1/crucible/bounties"))
+        self.assertEqual(len(route_data.get("v2_op_routes", {})), 17)
         self.assertNotIn("probes", route_data)
 
         old_env = {k: os.environ.get(k) for k in ("QUARK_GATEWAY_URL", "QUARK_MCP_URL", "QUARK_CRUCIBLE_URL")}
@@ -430,6 +460,101 @@ class TestCliAndLh100(unittest.TestCase):
             sys.stdout = old_stdout
         self.assertEqual(rc, 0)
         self.assertEqual(json.loads(buf.getvalue())["protocol"], "QXP/1.0")
+
+    def test_proof_graph_protocols_and_crucible_preview_cli(self) -> None:
+        # 1. Offline proof-graph & protocols
+        pg_proc = _run_cli_subprocess(["proof-graph"])
+        self.assertEqual(pg_proc.returncode, 0, pg_proc.stderr)
+        pg_data = json.loads(pg_proc.stdout)
+        self.assertEqual(pg_data["mode"], "offline_spec")
+        self.assertEqual(pg_data["invariants"]["platform_custody_usd"], 0.0)
+        self.assertIn("reality_proof_graph", pg_data["comparison_vs_latency_directories"])
+        self.assertTrue(pg_data.get("upl_disclaimer"))
+
+        proto_proc = _run_cli_subprocess(["protocols"])
+        self.assertEqual(proto_proc.returncode, 0, proto_proc.stderr)
+        proto_data = json.loads(proto_proc.stdout)
+        self.assertEqual(proto_data["protocols"]["M-RCP-07"]["maintainer_share_pct"], 20)
+        self.assertEqual(proto_data["protocols"]["M-RCP-35"]["golden_trap_rate_pct"], 5)
+        self.assertEqual(proto_data["protocols"]["V2-OP-10"]["payout_range_usd"], [5, 50])
+
+        # 2. Live proof-graph & protocols via proxy-stripped local mock server
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _GatewayTestHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            port = server.server_address[1]
+            env_gw = {"QUARK_GATEWAY_URL": f"http://127.0.0.1:{port}"}
+
+            pg_live = _run_cli_subprocess(["proof-graph", "--live", "--timeout", "4"], env_overrides=env_gw)
+            self.assertEqual(pg_live.returncode, 0, pg_live.stderr or pg_live.stdout)
+            pg_live_json = json.loads(pg_live.stdout)
+            self.assertEqual(pg_live_json["mode"], "live")
+            self.assertTrue(pg_live_json["live_fetch"]["ok"])
+            self.assertEqual(pg_live_json["live_fetch"]["data"]["path"], "/v1/proof-graph")
+
+            proto_live = _run_cli_subprocess(["protocols", "--live", "--timeout", "4"], env_overrides=env_gw)
+            self.assertEqual(proto_live.returncode, 0, proto_live.stderr or proto_live.stdout)
+            proto_live_json = json.loads(proto_live.stdout)
+            self.assertTrue(proto_live_json["live_fetch"]["royalty_leaderboard"]["ok"])
+            self.assertEqual(
+                proto_live_json["live_fetch"]["royalty_leaderboard"]["data"]["path"],
+                "/v1/protocols/royalty/leaderboard",
+            )
+            self.assertTrue(proto_live_json["live_fetch"]["tier_a_tickets"]["ok"])
+            self.assertEqual(
+                proto_live_json["live_fetch"]["tier_a_tickets"]["data"]["path"],
+                "/v1/protocols/tier-a/tickets",
+            )
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+        # 3. crucible-preview deterministic output, cost compression, and error handling
+        cp_proc = _run_cli_subprocess(
+            ["crucible-preview", "Zonos", "--monthly-usd", "500", "--category", "customs", "--pretty"]
+        )
+        self.assertEqual(cp_proc.returncode, 0, cp_proc.stderr)
+        cp_data = json.loads(cp_proc.stdout)
+        self.assertEqual(cp_data["saas_name"], "Zonos")
+        self.assertEqual(cp_data["payment_status"], "LOCAL_PREVIEW_ONLY")
+        self.assertEqual(cp_data["platform_custody_usd"], 0.0)
+        self.assertEqual(cp_data["crucible_economics"]["live_crucible_price_usd"], 49.0)
+        self.assertEqual(cp_data["crucible_economics"]["monthly_to_crucible_ratio_x"], 10.2)
+        self.assertEqual(cp_data["crucible_economics"]["annual_to_crucible_ratio_x"], 122.45)
+        self.assertEqual(len(cp_data["candidate_tdas"]), 3)
+        self.assertIn("dutyslice", [k["slug"] for k in cp_data["matching_offline_killers"]])
+        self.assertEqual(len(cp_data["sha256_receipt"]), 64)
+        self.assertIn("Independent alternative; not affiliated with or endorsed by Zonos.", cp_data["independent_alternative_notice"])
+
+        # Determinism check
+        cp_proc_2 = _run_cli_subprocess(
+            ["crucible-preview", "Zonos", "--monthly-usd", "500", "--category", "customs"]
+        )
+        self.assertEqual(cp_proc_2.returncode, 0)
+        self.assertEqual(json.loads(cp_proc_2.stdout)["sha256_receipt"], cp_data["sha256_receipt"])
+
+        # Invalid monthly spend rejected
+        cp_bad = _run_cli_subprocess(["crucible-preview", "Zonos", "--monthly-usd", "0"])
+        self.assertNotEqual(cp_bad.returncode, 0)
+
+    def test_verify_all_5_killers_example_script(self) -> None:
+        script = REPO_ROOT / "examples" / "verify_all_5_killers.py"
+        self.assertTrue(script.is_file(), "Missing examples/verify_all_5_killers.py")
+        proc = subprocess.run(
+            [sys.executable, "-E", "-s", "-B", "-W", "error", str(script), "--iterations", "2", "--json"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+        report = json.loads(proc.stdout)
+        self.assertTrue(report["passed"])
+        self.assertEqual(len(report["killers"]), 5)
+        self.assertTrue(all(k["receipt_parity"] for k in report["killers"]))
+        self.assertTrue(report["privacysbom_zero_pii_redline_probe"]["passed"])
 
 
 if __name__ == "__main__":
