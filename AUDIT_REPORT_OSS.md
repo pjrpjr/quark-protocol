@@ -1,8 +1,8 @@
 # Quark-Protocol (`QXP/1.0`) OSS Security, Hygiene & Release Audit Report
 
-> **Audit Scope**: Public OSS repository `pjrpjr/quark-protocol` (`QXP/1.0`, Apache-2.0) — Pre-Push Veto Gate, Post-Push Verification & Step B Handoff Sync Audit
-> **Public Repository**: `https://github.com/pjrpjr/quark-protocol` (`main` baseline `627020dbc4822fd70203ff565ee4f60889c3fea5` + Step B sync of `spec/gateway_endpoints.json` & `AUDIT_REPORT_OSS.md`)
-> **Overall Verdict**: **PASS** (Pre-Push, Post-Push & Step B sync gates verified; zero secrets, zero local home paths, zero third-party Python dependencies, CI green)
+> **Audit Scope**: Public OSS repository `pjrpjr/quark-protocol` (`QXP/1.0`, Apache-2.0) — Pre-Push Veto Gate, Post-Push Verification, Step B Handoff Sync & `v1.0.0` Release Audit
+> **Public Repository**: `https://github.com/pjrpjr/quark-protocol` (`main` baseline `627020dbc4822fd70203ff565ee4f60889c3fea5` -> `618632541d7370ef4fa401a57581c5f65ff64cc3` + `v1.0.0` Release Audit)
+> **Overall Verdict**: **PASS** (Pre-Push, Post-Push, Step B sync & `v1.0.0` gates verified; zero secrets, zero local home paths, zero third-party Python runtime dependencies, CI green)
 
 ---
 
@@ -85,3 +85,26 @@ All `7` forbidden local directories/repositories remained free of any writes by 
 - `reality-os-network`: `git status --short` unchanged (`?? docs/` pre-existing only).
 - `raf36-meta-factory`: strictly read-only inspection (`public_domain_handoff.json` generated externally at `2026-12-02T14:40:03Z`).
 - `singularity`, `singularity_creds`, `universal-mcpifier`, `swallow-anything-repo`, `empire-anything`: directory metadata and timestamps unchanged relative to pre-audit baseline.
+
+---
+
+## 6. `v1.0.0` Release, CLI Extensions & V2 Gateway Handoff Sync
+
+Following `raf36-public-handoff/2.0` (`2026-12-03T20:24:53Z`, `25` MCP tools), commit `618632541d7370ef4fa401a57581c5f65ff64cc3` (`83` tracked public files) added PEP 621 stdlib packaging, MCP discovery descriptors, CLI commands, benchmarks, and full 17-op gateway sync:
+
+1. **Packaging, Discovery & Benchmarks**:
+   - [`pyproject.toml`](pyproject.toml): PEP 621 / PEP 639 stdlib-only metadata (`name = "quark-protocol"`, `version = "1.0.0"`, `license = "Apache-2.0"`, `requires-python = ">=3.12"`, `dependencies = []`, `[project.scripts] quark = "quark_cli.cli:main"`, package-data globs for `spec/**/*.json` & `killers/**/sample_input.json`). Verified valid via `tomllib.loads` and isolated `venv` wheel build/install (`quark doctor --json` PASS).
+   - [`server.json`](server.json) & [`glama.json`](glama.json): Official MCP Registry (`2025-12-11` schema) and Glama (`maintainers: ["pjrpjr"]`) descriptors with UPL/independence notices, zero secrets, and zero local paths.
+   - [`examples/verify_all_5_killers.py`](examples/verify_all_5_killers.py) & [`benchmarks/BENCHMARK_REPORT.md`](benchmarks/BENCHMARK_REPORT.md): Measured `5.338 ms` combined mean runtime across all 5 killers (`n=5`), `100%` SHA-256 receipt parity (including `--upgrade-live`), and `0` raw PII echoed on synthetic redline probes.
+2. **New CLI Subcommands & Synced `spec/gateway_endpoints.json`**:
+   - Added `quark proof-graph [--live]`, `quark protocols [--live]`, and `quark crucible-preview <saas_name> --monthly-usd <N> [--category ...] [--pretty]` in `quark_cli/cli.py`.
+   - Synced `spec/gateway_endpoints.json` (`handoff_synced: true`, `mcp_tools_count: 25`) with `/proof-graph`, `/v1/proof-graph`, `/protocols`, `/v1/crucible/bounties`, and all `17` core `V2-OP` routes.
+   - Verified proxy-stripped live `HTTP 200` on `quark proof-graph --live`, `quark protocols --live`, and `quark route --probe`.
+3. **Observed Gate & CI Results (`618632541d7370ef4fa401a57581c5f65ff64cc3`)**:
+   - `python3 -I -B -W error -m unittest discover -s tests -t . -v`: **`37/37` tests OK** (`11.096s`).
+   - `python3 -I -B -W error tests/test_oss_hygiene.py -v`: **`8/8` tests OK** (`1.204s`).
+   - `python3 -E -s -B -W error -m quark_cli check --strict`: **PASS**.
+   - `python3 -E -s -B -W error -m quark_cli lh100 spec/tda/`: **PASS** (`30` files, `0` violations, `190 ms`, receipt `5ed4614afe28b4fb4f0425faec4296258a4222f9ead205cf363d5f42d422c1b8`).
+   - `python3 -E -s -B -W error examples/verify_all_5_killers.py` & `sh -n install.sh`: **PASS**.
+   - GitHub Actions `LH-100 Constitutional PR Gate` Run `#47200828877` (`https://github.com/pjrpjr/quark-protocol/actions/runs/47200828877`): `completed` / **`success`**.
+   - GitHub repo metadata updated (`homepageUrl: https://raf.fastmesh.dev`, `11` topics) and Glama listing (`https://glama.ai/mcp/servers/pjrpjr/quark-protocol`) verified `HTTP/2 200`. Release tag `v1.0.0` targets `https://github.com/pjrpjr/quark-protocol/releases/tag/v1.0.0`.
